@@ -1048,7 +1048,7 @@ ${EA()?(A.geld===2?MEHR:'')+PAUSCH:''}<h2 style="margin-top:36px">Wie es weiterg
 <li>Hol dir eine zweite Meinung: Der kostenlose Test „New Plan“ der Arbeitsagentur und die Berufsbeschreibungen im <a href="https://berufenet.arbeitsagentur.de" target="_blank" rel="noopener">BERUFENET</a> (Quelle: BERUFENET der Bundesagentur für Arbeit, www.berufenet.arbeitsagentur.de – Stand 12/26) zeigen Inhalte, Gehälter und Wege genauer.</li>
 <li>Teste deine Favoriten in der Praxis – ein Praktikum, eine Hospitation oder ein Gespräch mit jemandem aus dem Beruf sagt oft mehr als jeder Test.</li>
 <li>Fördermöglichkeiten (z. B. Umschulung oder Führerschein) hängen vom Kostenträger und vom Einzelfall ab – frag gezielt nach.</li></ul>
-${gedSec()}<p class="disc">Dieser Test ist eine Orientierungshilfe, kein psychologisches oder ärztliches Gutachten. Die Berufsangaben sind vereinfacht und können je nach Arbeitgeber und Region abweichen.</p>
+${gedSec()}<p class="disc">Dieser Test ist eine Orientierungshilfe, kein psychologisches oder ärztliches Gutachten. Die Berufsangaben sind vereinfacht und können je nach Arbeitgeber und Region abweichen.</p><p class="printonly small" style="margin-top:12pt">Erstellt mit dem Berufskompass (berufskompass-aqs.pages.dev). Orientierungshilfe, kein Gutachten.</p>
 <div class="nav"><button class="btn ghost" id="bk">Zurück zum letzten Teil</button><button class="btn ghost" id="rs">Neu beginnen</button></div></div></section>`;
 allInit(m);swing(document.getElementById('ndl'),-160,28);
 const txt=()=>{const d=new Date();let t=`Berufskompass – Ergebnis vom ${d.toLocaleDateString('de-DE')}\n\n`;const rn=eff().n;if(rn.length)t+=`REALITÄTSCHECK\n${rn.map(x=>'- '+x).join('\n')}\n\n`;t+=`BESTE TREFFER\n`;
