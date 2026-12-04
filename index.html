@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berufskompass Selbsttest</title>
+<style>
+/* Berufskompass – Gestaltung „Ruhig & leuchtend“
+   Ruhige, zentrierte Spalte; Petrol als Grund, Apricot als einziger Akzent; nur Rahmen, keine großen Farbflächen.
+   Hell und Dunkel: folgt dem Gerät, außer man schaltet selbst um (data-theme).
+   Barrierefreiheit: Schriftgröße über rem (Regler oben), Bewegung nur ohne „Bewegung reduzieren“, sichtbarer Fokus.
+   Systemschriften: keine externen Fonts, datenschutzfreundlich. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f8,#0b2328);--ink:light-dark(#12333a,#eef6f6);--mut:light-dark(#3f5a60,#b9d3d6);--mut2:light-dark(#4f6a70,#9cc3c7);--pet:light-dark(#12464f,#9cc3c7);--soft:light-dark(#e3eef0,#123238);--line:light-dark(#c4d8db,#2f5960);--line2:light-dark(#8fb1b6,#3f7880);--acc:light-dark(#e08a3c,#f2a65a);--accd:light-dark(#9a5414,#f2b877);--accbg:light-dark(rgba(224,138,60,.13),rgba(242,166,90,.14));--glow:light-dark(rgba(224,138,60,.16),rgba(242,166,90,.26));--south:light-dark(#8fb1b6,#9cc3c7);--ok:light-dark(#1f7a5a,#6fd3a8);--warn:light-dark(#a34a12,#f3a76b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:var(--fs,100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(2rem,1.5rem + 2vw,2.75rem)}h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem)}h3{font-size:1.2rem}
+a{color:var(--accd)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:auto}
+/* Kopfbereich: zentriert, Kompass leuchtet sanft */
+.hero{text-align:center}
+.hero .in{max-width:640px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero p{color:var(--mut);max-width:52ch;margin:.3em auto}
+.hero .row{justify-content:center}
+.cw{order:-1;width:min(220px,58vw);aspect-ratio:1;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;margin:4px auto 18px;box-shadow:0 0 50px 5px var(--glow)}
+.bew .cw{animation:atmen 4.5s ease-in-out infinite}
+@keyframes atmen{50%{box-shadow:0 0 70px 10px var(--glow)}}
+.cmp{width:86%;height:86%}
+.needle{transform-box:view-box;transform-origin:95px 95px}
+.claim{color:var(--accd)!important;font-weight:600;margin:0!important}
+/* Wortmarke: die drei R setzen sich beim Laden und knurren beim Antippen */
+.wm{margin:0!important;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:var(--mut2)!important;cursor:default;user-select:none}
+.wm .r{display:inline-block}
+.wm .r1{transform:translateY(-.05em) rotate(-5deg)}.wm .r2{transform:translateY(.02em) rotate(3deg)}.wm .r3{transform:translateY(.07em) rotate(-3deg)}
+@keyframes ankommen{from{transform:none}}
+.bew .wm .r{animation:ankommen 1.1s cubic-bezier(.2,.7,.2,1) .4s both}.bew .wm .r2{animation-delay:.5s}.bew .wm .r3{animation-delay:.6s}
+@keyframes knurren{0%,100%{rotate:0deg}30%{rotate:-4deg}65%{rotate:3deg}}
+.bew .wm:hover .r,.bew .wm.kn .r{animation:knurren .6s ease-in-out}.bew .wm:hover .r2,.bew .wm.kn .r2{animation-delay:.06s}.bew .wm:hover .r3,.bew .wm.kn .r3{animation-delay:.12s}
+/* Leiste für Schriftgröße und Hell/Dunkel */
+.util{padding:10px max(5vw,16px) 0}
+.util .wrap{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.ub{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 1rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ub:hover{border-color:var(--line2)}
+.ap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-top:10px}.ap[hidden]{display:none}.apz{display:flex;gap:6px;flex-wrap:wrap}.ub[aria-pressed=true]{border:2px solid var(--acc);background:var(--accbg)}#aa span{font-size:17px}.util .ub{font-size:16px;min-height:44px}.ap .small{font-size:14px}
+/* Knöpfe: nur Rahmen */
+.btn{font:700 1.0625rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:48px;padding:10px 24px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s ease,transform .12s ease}
+.btn:hover{background:var(--accbg)}.btn:active{transform:scale(.97)}
+.btn.ghost{border:1.5px solid var(--line2)}.btn.ghost:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.notes{display:grid;gap:10px;margin:22px 0;padding:0;list-style:none}
+.notes li{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+/* Fortschritt: Etappen-Leiste und kleiner Kompass */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px) 6px}
+.tl{display:flex;gap:12px;align-items:center}
+.mc{width:34px;height:34px;flex:none}
+#mcn{transform-box:view-box;transform-origin:95px 95px;transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.dots{display:flex;align-items:center;list-style:none;margin:6px 0 0;padding:0}
+.dots li{display:flex;align-items:center}
+.dots li.hl{flex:1}.dots li.hl::after{content:"";flex:1;height:2px;background:var(--line)}.dots li.hl.done::after{background:var(--acc)}
+.dot{width:30px;height:34px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.dot span{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--bg);transition:transform .15s ease}
+.dot:hover span{transform:scale(1.2)}
+.dot.done span{background:var(--acc);border-color:var(--acc)}
+.dot.cur span{width:20px;height:20px;border:3px solid var(--acc)}
+.small{font-size:.875rem;color:var(--mut)}
+.intro{font-size:1rem}
+/* Fragen */
+.q{padding:20px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 12px;font-weight:700}
+.tag{display:inline-block;font-size:.8125rem;font-weight:400;color:var(--accd);margin-left:6px}
+.lk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lk button{min-height:52px;border:1.5px solid var(--line);background:transparent;color:var(--mut);border-radius:12px;font:.875rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;padding:4px;transition:border-color .15s ease,background-color .15s ease}
+.lk button:hover,.opt:hover{border-color:var(--line2)}
+.lk button.on,.opt.on{border:2px solid var(--acc);background:var(--accbg);color:var(--ink);font-weight:700}
+.bew .lk button.on,.bew .opt.on{animation:einrasten .3s ease}
+@keyframes einrasten{40%{transform:scale(1.05)}}
+.skip{background:none;border:0;color:var(--mut);font:.875rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.skip.on{color:var(--accd);font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 14px;font:1rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+textarea{width:100%;min-height:96px;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+/* Vorlesen */
+.say{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;margin:0 0 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mut);font:600 .875rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+.say:hover{border-color:var(--line2);color:var(--ink)}.say[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.say svg{width:16px;height:16px}
+.q .say{float:right;margin:-4px 0 6px 10px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:28px 0 60px;flex-wrap:wrap}
+/* Ergebnis */
+.card{border:1.5px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.card.best{border:2px solid var(--acc)}
+.card h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pct{font:700 1.375rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--accd);white-space:nowrap}
+.mbar{height:8px;background:var(--soft);border-radius:8px;margin:4px 0 14px}.mbar i{display:block;height:100%;border-radius:8px;background:var(--acc)}
+.card ul{margin:4px 0 10px;padding-left:20px}
+.lbl{font-weight:700;font-size:.9375rem;margin-top:8px}
+.good li::marker{color:var(--ok)}.bad li::marker{color:var(--warn)}
+.prof{display:grid;gap:8px;margin:12px 0}
+.pr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:.9375rem}
+.pr .b{height:12px;background:var(--soft);border-radius:8px}.pr .b i{display:block;height:100%;background:var(--pet);border-radius:8px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mini div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9375rem}
+.mini b{display:block}
+.disc{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.9375rem}
+#copyBox{width:100%;min-height:220px;margin-top:10px;display:none}
+@media(max-width:700px){.pr{grid-template-columns:1fr;gap:2px}}
+@media(max-width:420px){.lk button{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.foot{border-top:1px solid var(--line);padding:18px max(5vw,16px) 28px;text-align:center;font-size:.875rem;color:var(--mut)}.foot a{color:inherit}.foot button{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0 10px}
+.legal h3{margin-top:1.4em}.legal p,.legal li{max-width:70ch}
+input[type=search]{width:100%;min-height:48px;font:1rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.al details{border-bottom:1px solid var(--line);padding:12px 0}.al summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:32px}
+.printonly{display:none}
+.choose{text-align:center;border-top:1px solid var(--line)}.cg{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:24px}.cg p{color:var(--mut);max-width:34ch;margin:0 auto 18px}@media(max-width:700px){.cg{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light}body{background:#fff!important;color:#000!important;font-size:11pt;line-height:1.45}.noprint,.btn,.nav,.foot,.cw,.cmp,.top,.util,.say,#copyBox,.skip{display:none!important}.printonly{display:block!important}.hero{text-align:left;padding:0 0 12pt!important}.hero p{color:#000!important}.hero .in{display:block}.band{padding:0 0 10pt!important}.wrap{max-width:none}.card,.mini div,.disc,.notes li{border:1px solid #000!important;background:none!important;break-inside:avoid}.card.best{border-width:2.5px!important}.pct,.tag,.small,.lbl,a{color:#000!important}.mbar,.pr .b{background:#fff!important;border:1px solid #000}.mbar i,.pr .b i{background:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1,h2,h3{color:#000;break-after:avoid}.good li::marker,.bad li::marker{color:#000}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const D=['bew','men','hilf','ver','vor','org','dat','tech','hand','kre','abw','str','selb','ruh','druck','koer','emo'];
+const L={bew:'Bewegung & unterwegs sein',men:'Kontakt mit Menschen',hilf:'Helfen & Begleiten',ver:'Überzeugen & Beraten',vor:'Anleiten & Präsentieren',org:'Organisieren & Planen',dat:'Genauigkeit & Zahlen',tech:'Technik & Computer',hand:'Praktisch mit den Händen',kre:'Kreativ gestalten',abw:'Abwechslung',str:'Klare Struktur',selb:'Selbstständig arbeiten',ruh:'Ruhige Umgebung',druck:'Belastbarkeit bei Zeitdruck',koer:'Körperliche Belastbarkeit',emo:'Emotionale Belastbarkeit'};
+const W={bew:'du bist viel in Bewegung statt am Schreibtisch',men:'du hast viel mit Menschen zu tun',hilf:'du unterstützt andere direkt',ver:'du darfst beraten und überzeugen',vor:'du erklärst, leitest an oder stehst vor Gruppen',org:'Planen und Koordinieren gehört dazu',dat:'Genauigkeit und Sorgfalt zählen',tech:'Technik und digitale Werkzeuge spielen eine Rolle',hand:'du arbeitest praktisch und siehst das Ergebnis',kre:'eigene Ideen und Gestaltung sind gefragt',abw:'kein Tag ist wie der andere',str:'die Abläufe sind klar und planbar',selb:'du teilst dir vieles selbst ein',ruh:'das Umfeld ist eher ruhig'};
+const TOL=new Set(['druck','koer','emo']),NEED=new Set(['ruh','str']);
+const S=['Deine Lebenslage','Arbeitszeit & Rahmen','Dein bisheriger Weg','Was dir liegt','Wie du arbeiten möchtest','Was dich Kraft kostet','Nachgedacht'];
+const SI=['Damit die Vorschläge zu deinem echten Leben passen: Kinder, Pflege, feste Termine und wie viel du gerade schaffst. Je mehr du angibst, desto realistischer wird die Einschätzung. Daraus entsteht am Ende ein Realitätscheck.','Hier geht es um die Bedingungen, die zu deinem Leben passen müssen. Diese Antworten wirken in der Auswertung wie Filter.','Was du schon gelernt hast, ist eine Ressource – auch wenn du in deinem alten Bereich nicht mehr arbeiten kannst oder willst. Hier sammelst du, was du mitbringst.','Lies jede Aussage und wähle, wie sehr sie auf dich zutrifft. Es gibt kein richtig oder falsch – denk an dich, wie du an einem normalen, nicht zu schlechten Tag bist.','Jetzt geht es darum, wie dein Arbeitsalltag aussehen sollte, damit du gut und dauerhaft arbeiten kannst.','In diesem Teil geht es um Grenzen und Belastung. Manche Fragen sind persönlich – jede kannst du überspringen. Ehrliche Antworten helfen, Berufe zu finden, die dich nicht überfordern. Niemand außer dir sieht sie, solange du sie nicht teilst.','Zum Schluss ein paar offene Fragen. Sie fließen nicht in die Punkte ein, landen aber in deiner Zusammenfassung – oft sind sie im Gespräch mit Berufstrainer:innen das Wertvollste. Alles ist freiwillig.'];
+const NS=S.length,RS=NS-1;
+const LS=[
+['ki','Leben Kinder bei dir, für die du sorgst?',[['Nein',0],['Ja',1]]],
+['ka','Wie alt ist dein jüngstes Kind?',[['Unter 3 Jahren',0],['3 bis 6 Jahre (Kita)',1],['6 bis 10 Jahre (Grundschule)',2],['10 bis 14 Jahre',3],['14 Jahre oder älter',4]],1],
+['ae','Bist du alleinerziehend oder überwiegend allein für die Betreuung zuständig?',[['Ja',1],['Nein, die Betreuung ist geteilt',0]],1],
+['bt','Bis wann ist die Betreuung an Werktagen gesichert (Kita, OGS, Familie)?',[['Bis etwa 13 Uhr',13],['Bis etwa 15 Uhr',15],['Bis etwa 17 Uhr',17],['Länger oder flexibel',20]],1],
+['kk','Wie oft fällt die Betreuung aus, z. B. wenn dein Kind krank ist?',[['Selten',0],['Ab und zu',1],['Häufig',2]],1],
+['pg','Pflegst oder betreust du regelmäßig Angehörige?',[['Nein',0],['Ab und zu',1],['Ja, regelmäßig mehrere Stunden pro Woche',2]]],
+['te','Hast du feste Termine, die in übliche Arbeitszeiten fallen (z. B. Therapie, Arzt, Selbsthilfegruppe)?',[['Nein',0],['Gelegentlich',1],['Jede Woche',2]],0,1],
+['bl','Wie viele Stunden am Tag schaffst du im Moment stabil – zum Beispiel nach deiner Erfahrung in der Reha?',[['Unter 4 Stunden',0],['4 bis 6 Stunden',1],['6 bis 8 Stunden',2],['8 Stunden oder mehr',3]],0,1]];
+const C=[
+['st','Wie viele Stunden pro Woche möchtest du arbeiten?',[['Unter 20 Stunden',1],['20 bis 29 Stunden',2],['30 bis 35 Stunden',3],['Vollzeit',4]]],
+['zt','Wie wichtig sind dir feste, planbare Arbeitszeiten?',[['Muss sein',2],['Wäre schön, Ausnahmen gehen',1],['Egal',0]]],
+['fr','Arbeitsbeginn vor 7:30 Uhr?',[['Geht nicht',0],['Ab und zu',1],['Kein Problem',2]]],
+['abd','Arbeit nach 18 Uhr?',[['Geht nicht',0],['Ab und zu',1],['Kein Problem',2]]],
+['na','Nachtarbeit oder Schichtdienst?',[['Kommt nicht infrage',0],['Wäre möglich',1]]],
+['we','Arbeit am Wochenende?',[['Wochenende muss frei sein',2],['Ab und zu ein Samstag ist okay',1],['Egal',0]]],
+['pd','Wie lange darf dein Arbeitsweg (einfache Strecke) höchstens dauern?',[['Bis 30 Minuten',0],['Bis 60 Minuten',1],['Auch länger',2]]],
+['fs','Hast du einen Führerschein?',[['Ja',2],['Nein, könnte ich mir aber vorstellen (z. B. mit Förderung)',1],['Nein, und kommt nicht infrage',0]]],
+['rs','Dienstreisen mit Übernachtung?',[['Geht nicht',0],['Selten ist okay',1],['Gern',2]]],
+['du','Wie lang darf der Weg in den neuen Beruf dauern?',[['Kurz: bis ca. 1 Jahr (Weiterbildung, Quereinstieg)',1],['Bis ca. 2 Jahre (Umschulung)',2],['Auch länger (3 Jahre, Studium)',3]]],
+['ds','Wie viel Schreibtischzeit verträgst du am Tag?',[['Kaum – höchstens ein Viertel',1],['Etwa die Hälfte',2.5],['Auch überwiegend',4]]],
+['ge','Wie wichtig ist dir ein gutes Gehalt?',[['Sehr wichtig',2],['Wichtig',1],['Eher zweitrangig',0]]]];
+const visLS=()=>LS.filter(q=>(!q[3]||A.ki===1)&&!(EA()&&q[0]==='bl'));
+const Q=`1|Gespräche mit fremden Menschen fallen mir leicht.|men:1 ver:.5
+1|Ich merke schnell, wie es meinem Gegenüber geht.|men:1 hilf:.5
+1|Ich arbeite lieber mit Dingen oder Daten als mit Menschen.|men:-1 dat:.5
+1|Ich kann andere gut von einer Idee oder einem Produkt begeistern.|ver:1
+1|Ein Nein von Kund:innen nehme ich nicht persönlich.|ver:1 druck:.5
+1|Vor einer Gruppe zu sprechen macht mir eher Spaß als Angst.|vor:1
+1|Ich erkläre anderen gern, wie etwas funktioniert.|vor:1 hilf:.3
+1|Ich stehe gern im Mittelpunkt, z. B. bei Auftritten oder Präsentationen.|vor:1 kre:.3
+1|Ich plane gern Abläufe und behalte den Überblick.|org:1
+1|Termine und Fristen zu koordinieren liegt mir.|org:1
+1|Ich arbeite genau und finde Fehler, die andere übersehen.|dat:1
+1|Zahlen, Tabellen und Berechnungen schrecken mich nicht ab.|dat:1
+1|Kleinteilige Dokumentation finde ich anstrengend.|dat:-1
+1|Ich probiere neue Programme oder Apps gern aus.|tech:1
+1|Technische Geräte zu verstehen oder einzurichten macht mir Spaß.|tech:1 hand:.3
+1|Am Computer fühle ich mich schnell überfordert.|tech:-1
+1|Ich arbeite gern mit meinen Händen und sehe, was ich geschaffen habe.|hand:1
+1|Ich habe Geschick für feine, genaue Handarbeit.|hand:1 dat:.3
+1|Werkzeug und Werkstatt sind nichts für mich.|hand:-1
+1|Ich habe oft Ideen, wie man etwas anders oder schöner machen kann.|kre:1
+1|Gestalten – Farben, Räume, Texte oder Bilder – liegt mir.|kre:1
+1|Andere Menschen zu unterstützen gibt mir das Gefühl, etwas Sinnvolles zu tun.|hilf:1
+2|Wenn ich lange sitze, werde ich unruhig oder müde.|bew:1
+2|Ich bin gern unterwegs und an wechselnden Orten.|bew:1 abw:.5
+2|Ein fester Arbeitsplatz, an dem ich den ganzen Tag bleibe, gibt mir Sicherheit.|bew:-1 str:.5
+2|Ich arbeite gern draußen, auch bei schlechtem Wetter.|bew:1 koer:.5
+2|Wenn jeder Tag gleich abläuft, langweile ich mich schnell.|abw:1 str:-.5
+2|Ich springe gern zwischen verschiedenen Aufgaben hin und her.|abw:1
+2|Unvorhergesehenes stresst mich.|abw:-1 str:1
+2|Ein klarer Tagesablauf hilft mir, gut zu arbeiten.|str:1
+2|Ich brauche klare Ansagen, was von mir erwartet wird.|str:1 selb:-.5
+2|Ich mag es, wenn Aufgaben klar vorgegeben sind und ich nicht kreativ sein muss.|kre:-1 str:.5
+2|Ich teile mir meine Arbeit gern selbst ein.|selb:1
+2|Ich kann mich auch ohne Kontrolle gut motivieren.|selb:1
+2|Ich arbeite lieber im Team als allein.|selb:-.5 men:.5
+2|Lärm, Unruhe oder Großraumbüros kosten mich viel Kraft.|ruh:1
+2|Trubel um mich herum stört mich kaum.|ruh:-1
+2|Nach einem Tag mit vielen Menschen bin ich eher erschöpft als aufgeladen.|men:-1 ruh:1
+3|Unter Zeitdruck arbeite ich gut.|druck:1
+3|Feste Umsatz- oder Zielvorgaben würden mich stark unter Druck setzen.|druck:-1 ver:-.5
+3|Wenn viel gleichzeitig auf mich einströmt, verliere ich den Faden.|druck:-1 abw:-.5|1
+3|Ich kann gut mehrere Stunden stehen oder laufen.|koer:1 bew:.5
+3|Schweres Heben oder körperlich harte Arbeit kommt für mich nicht infrage.|koer:-1
+3|Meine körperliche Belastbarkeit ist eingeschränkt.|koer:-1|1
+3|Ich komme gut mit Menschen klar, die wütend oder verzweifelt sind.|emo:1
+3|Belastende Schicksale anderer gehen mir lange nach.|emo:-1|1
+3|Mir fällt es schwer, die Sorgen anderer nach Feierabend loszulassen.|emo:-1|1
+3|In helfenden Rollen habe ich oft mehr gegeben, als mir gutgetan hat.|emo:-1 hilf:-.3|1
+3|Ich kann mich gut abgrenzen, wenn jemand zu viel von mir will.|emo:1
+3|Ich kann gut sagen, wenn mir etwas zu viel wird.|emo:.5 druck:.5|1`.split('\n').map(l=>{const [s,t,w,x]=l.split('|');return{s:+s+2,t,x:!!x,w:w.split(' ').map(p=>{const [d,v]=p.split(':');return[d,+v]})}});
+const PF=[
+['sozial','Soziale Arbeit, Beratung, Betreuung',[['Gespräche führen und beraten','men'],['Menschen schnell einschätzen','men'],['Konflikte beruhigen','emo'],['Berichte und Dokumentation schreiben','dat'],['Fälle organisieren, mit Ämtern und Netzwerken arbeiten','org'],['Gruppen anleiten','vor']]],
+['bildung','Schule, Erziehung, Bildung',[['Dinge verständlich erklären','vor'],['Vor Gruppen sprechen','vor'],['Abläufe planen und strukturieren','org'],['Geduld und Einfühlungsvermögen','men'],['Kreative Angebote entwickeln','kre']]],
+['pflege','Pflege, Medizin, Therapie',[['Medizinisches Fachwissen','dat'],['Ruhig bleiben, wenn es stressig wird','druck'],['Patient:innen und Angehörige beraten','men'],['Genau und gewissenhaft arbeiten','dat'],['Körperlich zupacken','koer'],['Dokumentation','dat']]],
+['buero','Büro, Verwaltung, Kaufmännisches',[['Organisieren und Termine koordinieren','org'],['Sorgfältig mit Zahlen umgehen','dat'],['Sicher am Computer arbeiten','tech'],['Telefon- und Kundenkontakt','men'],['Abläufe und Vorschriften kennen','str']]],
+['handel','Verkauf, Handel, Kundenservice',[['Kund:innen beraten','ver'],['Verkaufen und überzeugen','ver'],['Freundlich bleiben, auch wenn es schwierig wird','emo'],['Waren ansprechend präsentieren','kre'],['Kasse und Abrechnung','dat']]],
+['gastro','Gastronomie, Hotel, Tourismus, Events',[['Gastgeber:in sein','men'],['Viel gleichzeitig im Blick behalten','abw'],['Unter Zeitdruck arbeiten','druck'],['Organisieren und improvisieren','org'],['Ausdauer auf den Beinen','koer']]],
+['handwerk','Handwerk, Technik, Bau',[['Praktisch und genau arbeiten','hand'],['Technisches Verständnis','tech'],['Fehler und Mängel erkennen','dat'],['Körperliche Ausdauer','koer'],['Kund:innen vor Ort beraten','men']]],
+['logistik','Lager, Logistik, Produktion, Fahrdienst',[['Zuverlässig nach Plan arbeiten','str'],['Abläufe effizient organisieren','org'],['Mit Geräten und Systemen umgehen','tech'],['Körperliche Ausdauer','koer'],['Im Team anpacken','men']]],
+['it','IT, Medien, Marketing',[['Sicher mit Software und Technik','tech'],['Texte und Inhalte gestalten','kre'],['Daten auswerten','dat'],['Projekte planen','org'],['Neues schnell lernen','abw']]],
+['kreativ','Kunst, Kultur, Bühne, Gestaltung',[['Auftreten und Menschen begeistern','vor'],['Kreative Ideen entwickeln','kre'],['Improvisieren','abw'],['Mit Publikum in Kontakt kommen','men'],['Selbstständig Projekte umsetzen','selb']]],
+['finanz','Finanzen, Versicherung, Immobilien',[['Beraten und verkaufen','ver'],['Mit Zahlen und Verträgen umgehen','dat'],['Komplexes verständlich erklären','vor'],['Verhandeln','ver'],['Sorgfältig arbeiten','dat']]],
+['keine','Noch keine oder kaum Berufserfahrung',[]]];
+// Ergänzungen: werden hinten angehängt, damit gespeicherte Antworten ihre Bedeutung behalten
+const GEN=[['Koordinieren und als Schnittstelle zwischen Bereichen vermitteln','org'],['Neue Kolleg:innen einarbeiten und anleiten','vor'],['Selbstständig arbeiten und Prioritäten setzen','selb'],['Im Team zuverlässig zusammenarbeiten','men']];
+const PFX={sozial:[['Krisen begleiten und dabei ruhig bleiben','druck'],['Anträge, Gesetze und Fristen im Blick behalten','dat']],
+bildung:[['Lernstände beobachten und dokumentieren','dat'],['Mit Eltern und Kolleg:innen zusammenarbeiten','men'],['Digitale Lernmedien einsetzen','tech']],
+pflege:[['Abläufe auf der Station oder in der Praxis koordinieren','org'],['Medizinische Geräte und Software bedienen','tech'],['Mit Leid und belastenden Situationen umgehen','emo']],
+buero:[['Schriftverkehr und Texte formulieren','kre'],['Rechnungen, Buchhaltung und Kalkulation','dat'],['Unter Zeitdruck zuverlässig bleiben','druck']],
+handel:[['Bestellungen, Lager und Warenwirtschaft','org'],['Reklamationen und Beschwerden lösen','druck'],['Lange stehen und anpacken','koer'],['Teams oder Schichten einteilen','org']],
+gastro:[['Gäste beraten und verkaufen','ver'],['Hygiene und feste Abläufe einhalten','str'],['Kochen, Anrichten, Dekorieren','hand']],
+handwerk:[['Aufträge planen und Material kalkulieren','org'],['Technische Zeichnungen und Pläne lesen','dat'],['Eigene Lösungen finden und gestalten','kre']],
+logistik:[['Fahrzeuge oder Maschinen sicher führen','tech'],['Waren prüfen, zählen und dokumentieren','dat'],['Unter Zeitdruck arbeiten','druck']],
+it:[['Zwischen Fachabteilung und Technik vermitteln, Anforderungen übersetzen','org'],['Kund:innen und Auftraggeber beraten','ver'],['Nutzer:innen schulen und Support geben','vor'],['Fehler systematisch suchen und lösen','dat'],['Websites, Grafiken oder Kampagnen gestalten','kre']],
+kreativ:[['Projekte und Veranstaltungen organisieren, Förderanträge schreiben','org'],['Licht, Ton oder Gestaltungssoftware bedienen','tech'],['Mit den Händen bauen und gestalten','hand']],
+finanz:[['Kund:innen langfristig betreuen','men'],['Rechtliche Vorgaben sicher einhalten','str'],['Mit Fachsoftware arbeiten','tech']]};
+PF.forEach(f=>{if(f[0]==='keine')return;(PFX[f[0]]||[]).forEach(x=>f[2].push(x));GEN.forEach(g=>{if(!(f[0]==='it'&&g[1]==='org'))f[2].push(g)})});
+PF.splice(PF.length-1,0,['natur','Garten, Landwirtschaft, Tiere, Natur',[['Mit Pflanzen oder Tieren umgehen','hand'],['Draußen arbeiten, bei jedem Wetter','bew'],['Körperlich zupacken','koer'],['Maschinen und Geräte bedienen','tech'],['Beobachten und dokumentieren','dat'],...GEN]],
+['labor','Labor, Naturwissenschaft, Prüfung',[['Genau nach Vorschrift arbeiten','str'],['Messen, prüfen und dokumentieren','dat'],['Geräte und Analysesoftware bedienen','tech'],['Feinmotorisch geschickt arbeiten','hand'],['Ergebnisse auswerten und erklären','vor'],...GEN]]);
+PF[PF.length-1][2].push(['Alltag und Familie organisieren','org'],['Andere unterstützen, betreuen oder pflegen','hilf'],['Mit Technik, Handy und Computer umgehen','tech'],['Handwerkliches in Haushalt oder Hobby','hand'],['Kreative Hobbys wie Malen, Schreiben oder Musik','kre'],['Gut mit anderen Menschen auskommen','men'],['Neues lernen, z. B. in Schule, Kursen oder Praktika','abw']);
+const inPf=j=>A.pf&&(j.f===A.pf||(A.pf==='natur'&&j.g==='Natur, Garten & Tiere')||(A.pf==='labor'&&j.g==='Labor & Naturwissenschaft'));
+const B=[['sa','Dein höchster Schulabschluss?',[['Kein Schulabschluss',0],['Hauptschulabschluss (Erster Schulabschluss)',1],['Mittlerer Schulabschluss (Realschule)',2],['Fachhochschulreife',3],['Abitur',4]]],['ab','Dein höchster beruflicher Abschluss?',[['Noch kein Berufsabschluss',0],['Abgeschlossene Ausbildung',1],['Meister:in, Techniker:in, Fachwirt:in',2],['Studium',3]]],
+['jb','Wie viele Jahre Berufserfahrung hast du ungefähr?',[['Unter 2 Jahre',0],['2 bis 5 Jahre',1],['Über 5 Jahre',2]]],
+['wb','Möchtest oder kannst du in deinem bisherigen Bereich weiterarbeiten?',[['Ja, gern',2],['Ich möchte anknüpfen, aber in anderer Form',1],['Nein – ich darf oder will dort nicht mehr arbeiten',0]]]];
+const pfOf=()=>PF.find(x=>x[0]===A.pf);
+const resOf=()=>{const f=pfOf();return f?(A.res||[]).map(i=>f[2][i]).filter(Boolean):[]};
+const R=['Welche Tätigkeit hat dir bisher am meisten Freude gemacht – egal ob Job, Ehrenamt oder Hobby? Was genau daran?','Wofür bekommst du oft Komplimente oder Dank?','Welche Fähigkeiten hast du, die in keinem Zeugnis stehen?','Was hat dich in früheren Jobs am meisten Kraft gekostet?','Woran merkst du, dass du über deine Grenzen gehst?','Was brauchst du von einer Arbeitsstelle, damit es dir gut geht (z. B. Pausen, Homeoffice, verständnisvolle Leitung)?','Was möchtest du im Job auf keinen Fall mehr erleben?','Wie sieht ein richtig guter Arbeitstag in drei Jahren für dich aus?','Was hast du in einer Krankheits- oder Pausenzeit über dich gelernt, das dir beim Neustart hilft?','Welche Berufe hast du selbst schon im Kopf?'];
+// Berufe: Werte in Reihenfolge D (0–4); we=Wochenende(0 frei,1 manchmal,2 oft) ab=Abend/Schicht fs=Führerschein(0,1 hilfreich,2 nötig) ds=Schreibtisch(0–4) rs=Reisen du=Dauer(1–3) ge=Gehalt(1–3)
+const J=`Pharmareferent:in|44142311013242311|0 0 2 1 1 1 3|Weiterbildung zur geprüften Pharmareferent:in (IHK), ca. 6–12 Monate; Vorwissen aus Gesundheit oder Naturwissenschaft hilft.||0 0 1 2
+Medizinprodukteberater:in im Außendienst|44142312113242311|0 1 2 1 1 1 3|Quereinstieg mit Vertriebs- oder Gesundheitserfahrung, Schulung durch den Hersteller.||1 0 2 1
+Gebietsbetreuer:in im Handel|43031321223242221|0 0 2 1 1 1 2|Oft Quereinstieg; eine kaufmännische Ausbildung (z. B. Einzelhandel) hilft. Betreut Filialen oder Märkte in einer Region.||1 0 1 2
+Kundenberater:in Energie (Stadtwerke)|34132223113332211|0 1 1 2 0 2 2|Kaufmännische Umschulung plus Weiterbildung Energieberatung; Gebäudeenergieberatung setzt meist eine technische Ausbildung voraus.||0 0 0 1
+Trainer:in / Dozent:in in der Erwachsenenbildung|24224312033332212|0 1 1 2 1 1 2|Fachwissen plus Trainer- oder Ausbilderschein (z. B. AEVO), oft 3–12 Monate; viele Bildungsträger nehmen Quereinsteiger:innen.|bildung|0 0 0 1
+Software- und Produkttrainer:in|24124324023332211|0 0 1 2 2 1 3|Gute Kenntnisse in einer Software plus Trainerweiterbildung; Einstieg oft über Support oder Kundenservice.|it|0 0 1 1
+Kauffrau/-mann für Veranstaltungsmanagement|34132422134131421|1 2 1 2 1 2 2|Umschulung, ca. 2 Jahre. Firmenevents und Messen haben eher Werktage als private Feiern.|gastro|1 0 1 1
+Tourismuskauffrau/-mann|14131322023322301|1 1 0 3 1 2 1|Umschulung, ca. 2 Jahre.|gastro|0 0 0 1
+Gäste- und Stadtführer:in|44124200033242221|2 1 0 0 0 1 1|Zertifikatskurs Gästeführung (z. B. über VHS oder Gästeführerverband); oft auf Honorarbasis oder nebenberuflich.|gastro|0 0 0 2
+Qualitätsprüfer:in / QM-Beauftragte|32012343212432220|0 1 1 2 1 1 2|Kurze Weiterbildung (TÜV/IHK), meist aufbauend auf einer Berufsausbildung im jeweiligen Bereich.|handwerk|1 1 1 1
+Immobilienmakler:in|34142322023242412|2 2 2 2 0 2 2|Umschulung Immobilienkauffrau/-mann (ca. 2 Jahre) oder Sachkundenachweis; viel Provision, Besichtigungen oft abends und am Wochenende.|finanz|0 0 1 2
+Immobilienverwalter:in / Objektbetreuer:in|33122432213332312|0 1 1 2 0 2 2|Umschulung Immobilienkauffrau/-mann (ca. 2 Jahre) oder Weiterbildung Immobilienverwalter:in (IHK); vor Ort in Objekten, Eigentümerversammlungen teils abends.|finanz|0 0 0 1
+Versicherungsberater:in im Außendienst|34231333013342312|0 1 2 2 1 2 3|Umschulung Kauffrau/-mann für Versicherungen und Finanzen (ca. 2 Jahre) oder Sachkundeprüfung (IHK).|finanz|0 0 1 2
+Kundenberater:in bei Krankenkassen|34233322013332302|0 0 2 2 0 2 2|Umschulung Sozialversicherungsfachangestellte:r oder Quereinstieg mit Vertriebserfahrung; Firmenkundenberatung ist viel unterwegs.|buero|0 0 0 2
+Ausbildungs- und Bildungsberater:in|34223322013342212|0 0 2 2 0 1 2|Meist mit kaufmännischer oder pädagogischer Vorbildung plus Ausbilderschein (AEVO); Stellen bei Kammern, Verbänden, Trägern.|bildung|0 0 0 1
+Betriebliches Gesundheitsmanagement|34234322033342212|0 0 1 2 1 1 2|Weiterbildung BGM (z. B. IHK, ca. 6–12 Monate); Vorerfahrung in Gesundheit, Sport oder Sozialem ist ein Plus. Workshops und Aktionen in Firmen.||0 0 0 1
+Kauffrau/-mann für Büromanagement|03111433012422201|0 0 0 4 0 2 1|Umschulung, ca. 2 Jahre.|buero|0 0 0 2
+Kauffrau/-mann im E-Commerce|02031334033333200|0 0 0 4 0 2 2|Umschulung, ca. 2 Jahre.|handel|0 0 0 2
+Personaldienstleistung / Recruiting|14232322013332302|0 0 1 3 0 2 2|Umschulung Personaldienstleistungskauffrau/-mann (ca. 2 Jahre) oder Quereinstieg.|buero|0 0 0 2
+Marketing und Social Media|03032324044233300|1 1 0 4 0 2 2|Umschulung Kauffrau/-mann für Marketingkommunikation (ca. 2 Jahre) oder Weiterbildung.|it|0 0 0 2
+Kundenservice im Innendienst|04121223002411303|1 1 0 4 0 1 1|Oft Quereinstieg mit Einarbeitung.|handel|1 1 0 1
+Kauffrau/-mann im Einzelhandel / Fachberatung|34141221123321331|2 1 0 0 0 2 1|Umschulung, ca. 2 Jahre; Samstagsarbeit ist üblich.|handel|1 0 0 0
+Einrichtungsberater:in|34041211143322321|2 1 0 1 0 1 1|Quereinstieg im Möbel- oder Raumausstattungshandel; Samstage üblich.|handel|0 0 0 0
+Medizinische Fachangestellte:r|34311332203421323|0 1 0 2 0 2 1|Umschulung, ca. 2 Jahre.|pflege|2 0 0 0
+Zahnmedizinische Fachangestellte:r|24311332303422312|0 1 0 2 0 2 1|Umschulung, ca. 2 Jahre.|pflege|1 0 0 0
+Hörakustiker:in|24231233313323212|1 0 0 1 0 3 2|Ausbildung, ca. 3 Jahre (Umschulung teils verkürzt).|handwerk|0 0 0 0
+Augenoptiker:in|24131232433323211|1 0 0 1 0 3 1|Ausbildung, ca. 3 Jahre (Umschulung teils verkürzt).|handwerk|0 0 0 0
+Ergotherapeut:in|34412211333322224|0 1 1 1 0 3 1|Ausbildung an einer Fachschule, 3 Jahre.|pflege|1 0 0 1
+Physiotherapeut:in|44412211313332343|0 1 0 0 0 3 1|Ausbildung an einer Fachschule, 3 Jahre.|pflege|2 0 0 1
+Erzieher:in|44403310244220334|0 0 0 0 0 3 1|Ausbildung, 2–3 Jahre (praxisintegriert auch mit Vergütung).|bildung|2 0 0 0
+Schulsozialarbeit|34413321024241314|0 0 0 2 0 3 2|Studium Soziale Arbeit; mit vorhandenem Abschluss direkter Einstieg möglich. Arbeitszeiten nah an Schulzeiten.|sozial|1 0 0 1
+Jobcoach / Arbeitsvermittler:in|24323322013323303|0 0 1 3 0 1 2|Weiterbildung Jobcoach oder Arbeitsvermittlung; meist mit sozialer oder pädagogischer Vorerfahrung.|sozial|0 0 0 1
+Betreuungs- und Alltagsbegleiter:in|34401200223322234|1 1 0 0 0 1 1|Qualifizierung Betreuungskraft (ca. 160 Stunden).|sozial|1 1 0 0
+Theater-, Kultur- oder Museumspädagog:in|34314200144232222|1 1 0 1 0 1 1|Berufsbegleitende Weiterbildung, aufbauend auf pädagogischer oder künstlerischer Erfahrung.|kreativ|0 0 0 1
+Fitness- und Gesundheitstrainer:in|44233211123231232|2 2 0 1 0 1 1|Trainerlizenzen (Wochen bis Monate) oder Umschulung Sport- und Fitnesskauffrau/-mann.||1 0 0 1
+Reiseleiter:in|44224411024131322|2 2 0 0 2 1 1|Quereinstieg, Schulungen durch Reiseveranstalter; viel auswärts.|gastro|1 1 2 0
+Fahrlehrer:in|34213212103331312|1 2 2 0 0 1 2|Ausbildung an einer Fahrlehrerausbildungsstätte (ca. 1 Jahr), Führerscheine Voraussetzung.||1 0 1 1
+Vermessungstechniker:in|41000244213423230|0 0 2 2 1 3 2|Ausbildung, ca. 3 Jahre (Umschulung teils verkürzt); viel draußen.|handwerk|2 0 1 0
+Gärtner:in / Garten- und Landschaftsbau|42010211433323240|0 0 1 0 0 3 1|Ausbildung, ca. 3 Jahre (Umschulung teils verkürzt).|handwerk|2 0 1 0
+Florist:in|33030210443322331|2 1 0 0 0 3 1|Ausbildung, ca. 3 Jahre; Samstage und Feiertage üblich.|handwerk|2 0 0 0
+Mediengestalter:in|02010234143333300|0 0 0 4 0 3 1|Ausbildung, ca. 3 Jahre (Umschulung ca. 2 Jahre).|it|0 0 0 2
+Fachkraft für Lagerlogistik|42000332302421340|1 2 1 1 0 2 1|Umschulung, ca. 2 Jahre; oft Schichtarbeit.|logistik|2 2 1 0`.split('\n').map(l=>{const [n,v,c,w,f,x]=l.split('|');const [we,ab,fs,ds,rs,du,ge]=c.split(' ').map(Number);const [fr,na,tz,fl]=x.split(' ').map(Number);return{n,v:[...v].map(Number),we,ab,fs,ds,rs,du,ge,w,f,fr,na,tz,fl}});
+const GL={sozial:'Soziales & Erziehung',bildung:'Bildung & Beratung',pflege:'Gesundheit & Pflege',buero:'Büro & Verwaltung',handel:'Verkauf & Handel',gastro:'Gastronomie & Tourismus',handwerk:'Handwerk & Technik',logistik:'Lager, Logistik & Verkehr',it:'IT & Medien',kreativ:'Kunst & Kultur',finanz:'Finanzen & Recht','':'Beratung & Vertrieb'};
+J.forEach(j=>j.g=GL[j.f]||GL['']);
+// Erweiterung: Ausbildungsberufe (BBiG/HwO), schulische Ausbildungen, Fachpraktiker- und Quereinstiegswege.
+// Typen: Werte (D-Reihenfolge) | we ab fs ds rs du ge | fr na tz fl | Feld | Gruppe
+const AR={BUERO:['03111433012422201','0 0 0 4 0 2 1','0 0 0 2','buero','Büro & Verwaltung'],
+KAUF:['13121433012322201','0 0 0 4 0 2 2','0 0 0 2','buero','Kaufmännisch & Handel'],
+FIN:['03231443012422201','0 0 0 4 0 2 2','0 0 0 2','finanz','Finanzen & Recht'],
+OEFF:['03211443002432201','0 0 0 4 0 2 2','0 0 0 2','buero','Öffentlicher Dienst & Recht'],
+VERK:['34141221123321331','2 1 0 0 0 2 1','1 0 0 0','handel','Verkauf & Handel'],
+GASTK:['22000222343221340','2 2 0 0 0 2 1','1 1 1 0','gastro','Gastronomie & Hotel'],
+GASTS:['44120321023221331','2 2 0 0 0 2 1','1 1 1 0','gastro','Gastronomie & Hotel'],
+LEBM:['21010222332421340','2 0 0 0 0 2 1','2 1 1 0','handwerk','Lebensmittel'],
+HAUSW:['32210232302421230','1 0 0 0 0 2 1','2 0 0 0','gastro','Hauswirtschaft & Gebäude'],
+LOG:['42000332302421340','1 2 1 1 0 2 1','2 2 1 0','logistik','Lager, Logistik & Verkehr'],
+FAHR:['31010222203331330','1 2 2 0 1 2 1','2 2 1 0','logistik','Lager, Logistik & Verkehr'],
+VERKEHR:['32110222303331330','2 2 0 0 0 2 2','2 2 1 0','logistik','Lager, Logistik & Verkehr'],
+MET:['21000233402421330','0 1 0 0 0 2 2','2 1 1 0','handwerk','Metall & Maschinenbau'],
+ELEK:['31000234402331330','0 1 1 0 0 2 2','2 1 1 0','handwerk','Elektro & Elektronik'],
+KFZ:['21110234402331330','1 0 0 0 0 2 2','1 0 1 0','handwerk','Fahrzeuge'],
+BAU:['41000122402331340','0 0 1 0 1 2 2','2 0 2 0','handwerk','Bau'],
+AUSBAU:['31010222423331330','0 0 1 0 0 2 1','2 0 1 0','handwerk','Ausbau & Holz'],
+SHK:['32110234402331330','0 1 2 0 0 2 2','2 0 1 0','handwerk','Haustechnik & Energie'],
+UMW:['31000233302421330','1 1 0 0 0 2 2','2 1 1 0','handwerk','Umwelt & Versorgung'],
+LAB:['10000143202422120','0 1 0 1 0 2 2','0 1 1 0','','Labor & Naturwissenschaft'],
+PROD:['21000233302421330','1 2 0 0 0 2 2','2 2 1 0','logistik','Produktion & Verfahrenstechnik'],
+TEXT:['11010223433422320','0 0 0 0 0 2 1','1 1 0 0','handwerk','Textil & Mode'],
+IT:['02010334043333300','0 0 0 4 0 2 3','0 0 0 2','it','IT & Digitales'],
+MEDIA:['02010234143333300','0 0 0 4 0 2 1','0 0 0 2','it','Medien & Gestaltung'],
+DRUCK:['11000234332421320','0 1 0 1 0 2 1','1 2 1 0','it','Medien & Gestaltung'],
+ZEICH:['01000243213423300','0 0 0 4 0 2 2','0 0 0 2','handwerk','Technik & Planung'],
+KUNST:['10000123433423320','1 0 0 0 0 2 1','0 0 1 1','kreativ','Kunsthandwerk & Kultur'],
+VTECH:['32000224324331331','2 2 0 0 1 2 1','1 1 1 0','kreativ','Kunsthandwerk & Kultur'],
+GESA:['24311332203421323','0 1 0 2 0 2 1','2 0 0 0','pflege','Gesundheit & Pflege'],
+GESH:['11100143413423320','0 0 0 1 0 2 1','0 0 1 0','handwerk','Gesundheitshandwerk'],
+PFL:['44401221203231344','2 2 0 1 0 3 2','2 2 0 0','pflege','Gesundheit & Pflege'],
+THER:['34412211333322224','0 1 1 1 0 3 1','1 0 0 1','pflege','Gesundheit & Pflege'],
+SOZ:['44403310244220334','0 0 0 0 0 3 1','2 0 0 0','sozial','Soziales & Erziehung'],
+KOERP:['24130210233321231','2 1 0 0 0 2 1','0 0 0 1','handwerk','Körperpflege'],
+GRUEN:['42010211433323240','0 0 1 0 0 2 1','2 0 1 0','handwerk','Natur, Garten & Tiere'],
+LAND:['41000222333332240','2 1 1 0 0 2 1','2 0 2 0','handwerk','Natur, Garten & Tiere'],
+TIER:['32200212302322341','2 1 0 0 0 2 1','2 1 1 0','handwerk','Natur, Garten & Tiere'],
+SICH:['32000112104131331','2 2 0 0 0 2 1','2 2 0 0','logistik','Sicherheit & Service']};
+const WG={d:'Duale Ausbildung, je nach Beruf 2 bis 3,5 Jahre; als Umschulung meist verkürzt. Die genaue Dauer steht im BERUFENET.',a:'Duale Ausbildung, 3 Jahre. Als Umschulung meist verkürzt auf ca. 2 Jahre.',b:'Duale Ausbildung, 3,5 Jahre. Als Umschulung meist ca. 2 bis 2,5 Jahre.',c:'Duale Ausbildung, 2 Jahre. Als Umschulung oft ca. 16 Monate; danach ist der Aufstieg in einen verwandten 3-jährigen Beruf möglich.',s:'Schulische Ausbildung an einer Berufsfachschule, meist 3 Jahre. Förderung über Bildungsgutschein oder Reha-Kostenträger klären.',f:'Fachpraktiker-Ausbildung für Menschen mit Behinderung (§ 66 BBiG / § 42r HwO), meist 3 Jahre, oft in Berufsbildungswerken. Weniger Theorie, ein späterer Wechsel in die Vollausbildung ist möglich.'};
+const CK=['we','ab','fs','ds','rs','du','ge'],XK=['fr','na','tz','fl'];
+const J2=`Kauffrau/-mann für Dialogmarketing|BUERO|men+2,ver+1,ruh-1,we=1,ab=1|a
+Servicefachkraft für Dialogmarketing|BUERO|men+2,ver+1,ruh-1,we=1,ab=1|c
+Kauffrau/-mann im Gesundheitswesen|BUERO|hilf+1,ge=2|a
+Fachangestellte:r für Medien- und Informationsdienste|BUERO|tech+1,ruh+1,men-1|a
+Fachangestellte:r für Markt- und Sozialforschung|BUERO|dat+1,men+1|a
+Pharmazeutisch-kaufmännische:r Angestellte:r|BUERO|men+1,hilf+1,we=1|a
+Medizinische:r Dokumentationsassistent:in|BUERO|hilf+1,dat+1,du=3|Schulische Ausbildung, 2 bis 3 Jahre. Dokumentiert Diagnosen und Behandlungen in Kliniken – wenig Patientenkontakt.
+Empfangs- und Rezeptionskraft|BUERO|men+2,ver+1,ds=3,du=1|Oft Quereinstieg mit Einarbeitung, z. B. in Praxen, Kanzleien oder Firmen.
+Fachpraktiker:in für Bürokommunikation|BUERO|org-1,dat-1|f
+Industriekauffrau/-mann|KAUF|ge=2|a
+Kauffrau/-mann im Groß- und Außenhandelsmanagement|KAUF|ver+1|a
+Kauffrau/-mann für Spedition und Logistikdienstleistung|KAUF|druck+1,org+1|a
+Kauffrau/-mann für Kurier-, Express- und Postdienstleistungen|KAUF|druck+1|a
+Kauffrau/-mann für Digitalisierungsmanagement|KAUF|tech+2,f=it|a
+Automobilkauffrau/-mann|KAUF|ver+2,men+1,tech+1,we=1|a
+Kauffrau/-mann für Tourismus und Freizeit|KAUF|men+2,kre+1,we=1,ab=1,f=gastro|a
+Sport- und Fitnesskauffrau/-mann|KAUF|men+2,bew+2,ver+1,we=1,ab=1,ds=2|a
+Medienkauffrau/-mann Digital und Print|KAUF|kre+1,ver+1,f=it|a
+Kauffrau/-mann für audiovisuelle Medien|KAUF|kre+1,tech+1,ab=1,f=it|a
+Kauffrau/-mann im Eisenbahn- und Straßenverkehr|KAUF|org+1,f=logistik|a
+Luftverkehrskauffrau/-mann|KAUF|men+1,we=1,ab=1|a
+Servicekauffrau/-mann im Luftverkehr|KAUF|men+2,bew+1,ds=1,we=2,ab=2,na=1,fr=2|a
+Schifffahrtskauffrau/-mann|KAUF||a
+Kauffrau/-mann für Verkehrsservice|VERKEHR|men+2,ver+1,koer-1|a
+Hotelkauffrau/-mann|GASTS|org+2,dat+1,ds=2|a
+Kauffrau/-mann für Hotelmanagement|GASTS|org+2,dat+1,ds=2,ge=2|a
+Bankkauffrau/-mann|FIN|ge=2|a
+Kauffrau/-mann für Versicherungen und Finanzanlagen (Innendienst)|FIN||a
+Investmentfondskauffrau/-mann|FIN|men-1,ver-1,ge=3|a
+Steuerfachangestellte:r|FIN|ver-2,men-1,ruh+1|a
+Buchhalter:in|FIN|men-2,ver-2,ruh+1,du=1|Weiterbildung (z. B. IHK-Buchhalter:in), ca. 6–12 Monate; kaufmännische Vorkenntnisse helfen.
+Lohn- und Gehaltsbuchhalter:in|FIN|men-2,ver-2,ruh+1,du=1|Weiterbildung (z. B. IHK), ca. 6–12 Monate; meist aufbauend auf einer kaufmännischen Ausbildung.
+Verwaltungsfachangestellte:r|OEFF||a
+Justizfachangestellte:r|OEFF|men-1|a
+Rechtsanwaltsfachangestellte:r|OEFF|druck+1,ge=1|a
+Notarfachangestellte:r|OEFF|ge=1|a
+Patentanwaltsfachangestellte:r|OEFF|tech+1|a
+Sozialversicherungsfachangestellte:r|OEFF|hilf+1|a
+Fachangestellte:r für Arbeitsmarktdienstleistungen|OEFF|men+1,hilf+1|a
+Verkäufer:in|VERK|org-1|c
+Fachverkäufer:in im Lebensmittelhandwerk|VERK|fr=2,koer+1|a
+Drogist:in|VERK|hilf+1,dat+1|a
+Buchhändler:in|VERK|kre+1,ruh+1|a
+Musikfachhändler:in|VERK|kre+1|a
+Fachpraktiker:in im Verkauf|VERK|ver-1|f
+Bestattungsfachkraft|VERK|hilf+2,emo+2,ver-2,koer+1,we=1,ab=1,fs=1|a
+Koch/Köchin|GASTK||a
+Fachkraft Küche|GASTK|org-1|c
+Fachpraktiker:in Küche|GASTK|org-1|f
+Fachkraft für Gastronomie|GASTS||c
+Fachmann/-frau für Restaurants und Veranstaltungsgastronomie|GASTS|org+1|a
+Fachmann/-frau für Systemgastronomie|GASTS|org+2,ver+1|a
+Hotelfachmann/-frau|GASTS|org+1|a
+Flugbegleiter:in|GASTS|rs=2,na=1,fr=2,du=1|Quereinstieg mit Schulung durch die Airline, ca. 2–3 Monate; viel auswärts und unregelmäßige Dienste.
+Konditor:in|LEBM|kre+2,hand+1|a
+Bäcker:in|LEBM|fr=2,na=1|a
+Fleischer:in|LEBM|koer+1|a
+Brauer:in und Mälzer:in|PROD|f=handwerk|a
+Destillateur:in|PROD||a
+Milchtechnolog:in|PROD|dat+1|a
+Fachkraft für Lebensmitteltechnik|PROD||a
+Süßwarentechnolog:in|PROD||a
+Müller:in (Verfahrenstechnolog:in Mühlen- und Getreidewirtschaft)|PROD||a
+Weintechnolog:in|PROD|we=1|a
+Hauswirtschafter:in|HAUSW|hilf+1,men+1|a
+Fachpraktiker:in Hauswirtschaft|HAUSW||f
+Gebäudereiniger:in|HAUSW|bew+1,koer+1,fr=2|a
+Textilreiniger:in|TEXT|koer+1,fr=2|a
+Hausmeister:in / Haustechniker:in|SHK|selb+1,men+1,fs=1,du=1|Quereinstieg, oft mit handwerklicher Ausbildung; Weiterbildung Haustechnik möglich.
+Fachlagerist:in|LOG||c
+Fachkraft für Kurier-, Express- und Postdienstleistungen|LOG|bew+1,men+1,fs=1|c
+Fachkraft für Möbel-, Küchen- und Umzugsservice|LOG|men+1,hand+1|a
+Fachkraft für Hafenlogistik|LOG|bew+1|a
+Berufskraftfahrer:in|FAHR|ge=2|a
+Servicefahrer:in|FAHR|men+1,rs=0|c
+Busfahrer:in (Quereinstieg)|FAHR|men+1,rs=0,du=1|Führerschein Klasse D plus Berufskraftfahrer-Qualifikation, oft von Verkehrsbetrieben bezahlt; ca. 3–6 Monate.
+Fahrer:in im Personenverkehr (Taxi, Fahrdienst)|FAHR|men+2,hilf+1,rs=0,du=1|Personenbeförderungsschein, wenige Wochen. Fahrdienste für Schulen oder Menschen mit Behinderung haben oft geregelte Zeiten.
+Binnenschiffer:in|FAHR|fs=0,rs=2|a
+Fachkraft im Fahrbetrieb|VERKEHR|men+1|a
+Eisenbahner:in im Betriebsdienst (Lokführer:in)|VERKEHR|ruh+1,men-1|a
+Eisenbahner:in in der Zugverkehrssteuerung|VERKEHR|men-1,dat+1,ruh+1|a
+Fachkraft für Schutz und Sicherheit|SICH||a
+Servicekraft für Schutz und Sicherheit|SICH||c
+Werkfeuerwehrmann/-frau|SICH|koer+1,druck+1|b
+Fachangestellte:r für Bäderbetriebe|SICH|hilf+1,bew+1,koer+1,f=|a
+Fachkraft für Veranstaltungstechnik|VTECH||a
+Industriemechaniker:in|MET||b
+Zerspanungsmechaniker:in|MET|dat+1|b
+Werkzeugmechaniker:in|MET|dat+1|b
+Konstruktionsmechaniker:in|MET|koer+1|b
+Anlagenmechaniker:in|MET||b
+Metallbauer:in|MET|koer+1,fs=1|b
+Feinwerkmechaniker:in|MET|dat+1|b
+Präzisionswerkzeugmechaniker:in|MET|dat+1|a
+Mechatroniker:in|MET|tech+1|b
+Fachkraft für Metalltechnik|MET||c
+Fachpraktiker:in für Metallbau|MET|dat-1|f
+Gießereimechaniker:in|MET|koer+1|b
+Technische:r Modellbauer:in|MET|kre+1,dat+1|b
+Fluggerätmechaniker:in|MET|dat+1,tech+1|b
+Schiffsmechaniker:in|MET|rs=2,bew+1|a
+Behälter- und Apparatebauer:in|MET||b
+Büchsenmacher:in|MET|kre+1|a
+Maschinen- und Anlagenführer:in|PROD|f=handwerk|c
+Verfahrenstechnolog:in Metall|PROD||b
+Oberflächenbeschichter:in|PROD||a
+Kraftfahrzeugmechatroniker:in|KFZ||b
+Karosserie- und Fahrzeugbaumechaniker:in|KFZ|koer+1|b
+Land- und Baumaschinenmechatroniker:in|KFZ|koer+1|b
+Zweiradmechatroniker:in|KFZ|men+1|b
+Fahrradmonteur:in|KFZ|men+1|c
+Fahrzeuglackierer:in|KFZ|kre+1|a
+Mechaniker:in für Reifen- und Vulkanisationstechnik|KFZ|koer+1|a
+Elektroniker:in für Energie- und Gebäudetechnik|ELEK|bew+1|b
+Elektroniker:in für Betriebstechnik|ELEK||b
+Elektroniker:in für Automatisierungstechnik|ELEK|tech+1|b
+Elektroniker:in für Geräte und Systeme|ELEK|ruh+1,dat+1,bew-1|b
+Elektroniker:in für Informations- und Systemtechnik|ELEK|tech+1|b
+Elektroniker:in für Gebäudesystemintegration|ELEK|tech+1|b
+Elektroniker:in für Maschinen und Antriebstechnik|ELEK||b
+Informationselektroniker:in|ELEK|men+1|b
+Systemelektroniker:in|ELEK||b
+Elektroanlagenmonteur:in|ELEK|koer+1|b
+Industrieelektriker:in|ELEK||c
+Fluggerätelektroniker:in|ELEK|dat+1|b
+IT-System-Elektroniker:in|ELEK|men+1,tech+1|a
+Mechatroniker:in für Kältetechnik|SHK|bew+1|b
+Anlagenmechaniker:in für Sanitär-, Heizungs- und Klimatechnik|SHK|koer+1|b
+Klempner:in|SHK|koer+1|b
+Ofen- und Luftheizungsbauer:in|SHK||b
+Schornsteinfeger:in|SHK|bew+1,men+1|a
+Rollladen- und Sonnenschutzmechatroniker:in|SHK||a
+Umwelttechnolog:in für Wasserversorgung|UMW||a
+Umwelttechnolog:in für Abwasserbewirtschaftung|UMW|koer+1|a
+Umwelttechnolog:in für Kreislauf- und Abfallwirtschaft|UMW|koer+1|a
+Umwelttechnolog:in für Rohrleitungsnetze und Industrieanlagen|UMW|koer+1,bew+1|a
+Maurer:in|BAU||a
+Beton- und Stahlbetonbauer:in|BAU||a
+Zimmerer/Zimmerin|BAU|kre+1|a
+Dachdecker:in|BAU||a
+Straßenbauer:in|BAU||a
+Kanalbauer:in|BAU||a
+Rohrleitungsbauer:in|BAU||a
+Brunnenbauer:in|BAU||a
+Gleisbauer:in|BAU|na=1|a
+Spezialtiefbauer:in|BAU||a
+Wasserbauer:in|BAU||a
+Feuerungs- und Schornsteinbauer:in|BAU||a
+Gerüstbauer:in|BAU||a
+Baugeräteführer:in|BAU|tech+1,koer-1|a
+Bauwerksmechaniker:in für Abbruch und Betontrenntechnik|BAU||a
+Hochbaufacharbeiter:in|BAU||c
+Tiefbaufacharbeiter:in|BAU||c
+Ausbaufacharbeiter:in|AUSBAU||c
+Stuckateur:in|AUSBAU|kre+1|a
+Fliesen-, Platten- und Mosaikleger:in|AUSBAU||a
+Estrichleger:in|AUSBAU|koer+1|a
+Trockenbaumonteur:in|AUSBAU||a
+Wärme-, Kälte- und Schallschutzisolierer:in|AUSBAU||a
+Maler:in und Lackierer:in|AUSBAU|kre+1|a
+Bauten- und Objektbeschichter:in|AUSBAU||c
+Bodenleger:in|AUSBAU||a
+Parkettleger:in|AUSBAU|kre+1|a
+Raumausstatter:in|AUSBAU|kre+2,men+1|a
+Glaser:in|AUSBAU|kre+1|a
+Fachkraft für Holz- und Bautenschutzarbeiten|AUSBAU||a
+Schilder- und Lichtreklamehersteller:in|AUSBAU|kre+1|a
+Steinmetz:in und Steinbildhauer:in|AUSBAU|kre+2|a
+Naturwerksteinmechaniker:in|AUSBAU||a
+Tischler:in|AUSBAU|kre+1|a
+Bootsbauer:in|AUSBAU|kre+1|b
+Fachpraktiker:in für Holzverarbeitung|AUSBAU|kre-1|f
+Holzmechaniker:in|PROD|hand+1|a
+Bauzeichner:in|ZEICH||a
+Technische:r Systemplaner:in|ZEICH||b
+Technische:r Produktdesigner:in|ZEICH|kre+1|b
+Geomatiker:in|ZEICH|tech+1|a
+Fachkraft für Straßen- und Verkehrstechnik|ZEICH|bew+2|a
+Chemikant:in|PROD||b
+Produktionsfachkraft Chemie|PROD||c
+Pharmakant:in|PROD|dat+1|b
+Kunststoff- und Kautschuktechnolog:in|PROD||a
+Papiertechnolog:in|PROD||a
+Packmitteltechnolog:in|PROD||a
+Verfahrensmechaniker:in Glastechnik|PROD||a
+Industriekeramiker:in Anlagentechnik|PROD||a
+Verfahrensmechaniker:in in der Steine- und Erdenindustrie|PROD|koer+1|a
+Aufbereitungsmechaniker:in|PROD||a
+Bergbautechnolog:in|PROD|koer+1|a
+Produktionsmechaniker:in Textil|TEXT|tech+1|a
+Textil- und Modeschneider:in|TEXT|kre+1|a
+Textil- und Modenäher:in|TEXT||c
+Maßschneider:in|TEXT|kre+2,men+1|a
+Änderungsschneider:in|TEXT|men+1|c
+Modist:in|TEXT|kre+2|a
+Textilgestalter:in im Handwerk|TEXT|kre+2|a
+Polsterer/Polsterin|TEXT|koer+1|a
+Fahrzeuginterieur-Mechaniker:in|TEXT||a
+Maßschuhmacher:in|TEXT|men+1|a
+Segelmacher:in|TEXT||a
+Chemielaborant:in|LAB||b
+Biologielaborant:in|LAB||b
+Lacklaborant:in|LAB||b
+Physiklaborant:in|LAB|tech+1|b
+Werkstoffprüfer:in|LAB|tech+1|b
+Baustoffprüfer:in|LAB|bew+1|a
+Milchwirtschaftliche:r Laborant:in|LAB||a
+Mikrotechnolog:in|LAB|tech+1|a
+Pflanzentechnolog:in|LAB|bew+1|a
+Biologisch-technische:r Assistent:in|LAB|du=3|s
+Chemisch-technische:r Assistent:in|LAB|du=3|s
+Pharmazeutisch-technische:r Assistent:in|LAB|men+2,hilf+1,ver+1,we=1,du=3,f=pflege|Schulische Ausbildung, 2 Jahre plus 6 Monate Praktikum in der Apotheke.
+Medizinische:r Technolog:in für Laboratoriumsanalytik|LAB|hilf+1,we=1,ab=1,du=3,f=pflege|s
+Medizinische:r Technolog:in für Radiologie|GESA|tech+2,we=1,ab=1,du=3|s
+Medizinische:r Technolog:in für Funktionsdiagnostik|GESA|tech+1,du=3|s
+Fachinformatiker:in für Anwendungsentwicklung|IT|ruh+1|a
+Fachinformatiker:in für Systemintegration|IT|men+1,bew+1|a
+Fachinformatiker:in für Daten- und Prozessanalyse|IT|dat+1|a
+Fachinformatiker:in für digitale Vernetzung|IT|hand+1|a
+Kauffrau/-mann für IT-System-Management|IT|men+1,ver+2|a
+Webdesigner:in|MEDIA|tech+1,du=1|Weiterbildung, ca. 6–12 Monate; ein eigenes Portfolio zählt oft mehr als ein Abschluss.
+Online-Redakteur:in|MEDIA|kre+1,dat+1,du=1|Weiterbildung, ca. 3–12 Monate; gute Schreibe und Social-Media-Erfahrung sind ein Plus.
+Mediengestalter:in Bild und Ton|MEDIA|bew+1,ab=1,we=1,ds=3|a
+Film- und Videoeditor:in|MEDIA|ruh+1|a
+Gestalter:in für immersive Medien|MEDIA|tech+1|a
+Gestalter:in für visuelles Marketing|MEDIA|hand+2,bew+1,ds=1,we=1|a
+Fotograf:in|MEDIA|bew+1,men+1,kre+1,we=1,ab=1,ds=2|a
+Fotomedienfachmann/-frau|MEDIA|men+1,ver+1,we=1|a
+Medientechnolog:in Druck|DRUCK||a
+Medientechnolog:in Siebdruck|DRUCK|kre+1|a
+Medientechnolog:in Druckverarbeitung|DRUCK||a
+Buchbinder:in|KUNST||a
+Goldschmied:in|KUNST||a
+Silberschmied:in|KUNST||a
+Edelsteinschleifer:in|KUNST||a
+Graveur:in|KUNST||a
+Uhrmacher:in|KUNST|dat+1,tech+1|a
+Geigenbauer:in|KUNST||a
+Klavier- und Cembalobauer:in|KUNST||a
+Orgelbauer:in|KUNST||a
+Zupfinstrumentenmacher:in|KUNST||a
+Metallblasinstrumentenmacher:in|KUNST||a
+Glasbläser:in|KUNST||a
+Glasapparatebauer:in|KUNST|dat+1|a
+Glasveredler:in|KUNST||a
+Keramiker:in|KUNST||a
+Vergolder:in|KUNST||a
+Holzbildhauer:in|KUNST||a
+Drechsler:in|KUNST||a
+Böttcher:in|KUNST||a
+Flechtwerkgestalter:in|KUNST||a
+Bühnenmaler:in und -plastiker:in|KUNST|ab=1,we=1|a
+Maskenbildner:in|KOERP|kre+2,ab=2,we=2|a
+Friseur:in|KOERP||a
+Kosmetiker:in|KOERP|hand+1|a
+Zahntechniker:in|GESH||a
+Orthopädietechnik-Mechaniker:in|GESH|men+1|a
+Orthopädieschuhmacher:in|GESH|men+1|b
+Chirurgiemechaniker:in|GESH|men-1|a
+Tiermedizinische:r Fachangestellte:r|GESA|we=1|a
+Pflegefachfrau/-mann|PFL||Ausbildung an einer Pflegeschule, 3 Jahre, mit Vergütung (auch in Teilzeit möglich).
+Pflegefachassistent:in|PFL|dat-1,ge=1|Ausbildung, ca. 12–18 Monate, mit Vergütung; danach Weiterqualifizierung zur Pflegefachkraft möglich.
+Notfallsanitäter:in|PFL|bew+2,druck+1|Ausbildung, 3 Jahre, mit Vergütung.
+Rettungssanitäter:in|PFL|bew+2,druck+1,ge=1,du=1|Lehrgang, ca. 3 Monate; oft im Schichtdienst.
+Operationstechnische:r Assistent:in|PFL|tech+1,men-1|Ausbildung, 3 Jahre, mit Vergütung.
+Anästhesietechnische:r Assistent:in|PFL|tech+1|Ausbildung, 3 Jahre, mit Vergütung.
+Hebamme|PFL||Duales Studium, 3 bis 4 Jahre.
+Logopäd:in|THER|vor+1,bew-1|s
+Podolog:in|THER|hand+1|Schulische Ausbildung, 2 Jahre.
+Masseur:in und medizinische:r Bademeister:in|THER|koer+1|Schulische Ausbildung, ca. 2,5 Jahre.
+Diätassistent:in|THER|dat+1,bew-1|s
+Heilerziehungspfleger:in|SOZ||Ausbildung an einer Fachschule, 2 bis 3 Jahre, oft praxisintegriert mit Vergütung.
+Sozialassistent:in|SOZ|ge=1|Schulische Ausbildung, 2 Jahre; Einstieg in Richtung Erzieher:in möglich.
+Kinderpfleger:in|SOZ|ge=1|Schulische Ausbildung, 2 Jahre.
+Familienpfleger:in|SOZ|bew+1|Schulische Ausbildung, ca. 3 Jahre.
+Sozialarbeiter:in / Sozialpädagog:in|SOZ|org+1,dat+1,ge=2|Studium Soziale Arbeit, 3 bis 3,5 Jahre (auch berufsbegleitend oder dual).
+Schulbegleiter:in / Integrationshelfer:in|SOZ|bew-1,du=1|Quereinstieg mit Schulung beim Träger; Arbeitszeiten nach Stundenplan, Ferien meist frei.
+Genesungsbegleiter:in (EX-IN)|SOZ|emo-1,du=1|EX-IN-Qualifizierung, ca. 1 Jahr berufsbegleitend. Eigene Erfahrung mit psychischen Krisen ist hier die Grundlage – sie wird zur Stärke.
+Landwirt:in|LAND||a
+Tierwirt:in|LAND||a
+Fischwirt:in|LAND|bew+1|a
+Winzer:in|LAND|kre+1|a
+Revierjäger:in|LAND|bew+1,ruh+1|a
+Fachkraft Agrarservice|LAND|tech+1|a
+Pferdewirt:in|TIER|bew+1|a
+Tierpfleger:in|TIER||a
+Forstwirt:in|GRUEN|koer+1,bew+1|a
+Fachpraktiker:in im Gartenbau|GRUEN||f
+Immobilienkauffrau/-mann|FIN|ver+1,bew+1|a
+Kauffrau/-mann für Marketingkommunikation|KAUF|kre+2,ver+1,f=it|a
+Personaldienstleistungskauffrau/-mann|KAUF|men+2,ver+1|a
+Sportfachmann/-frau|SOZ|bew+1,hilf-1,we=2,ab=2,du=2,f=|a
+Automatenfachmann/-frau|SHK|bew+1,ver+1|a
+Fachkraft für Fruchtsafttechnik|PROD||a
+Straßenwärter:in|BAU|bew+1|a
+Textillaborant:in|LAB||b
+Biologiemodellmacher:in|KUNST|dat+1|a
+Mathematisch-technische:r Softwareentwickler:in|IT|dat+1,ruh+1|a
+Elektroniker:in für Gebäude- und Infrastruktursysteme|ELEK|bew+1|b
+Fertigungsmechaniker:in|MET||a
+Produktionstechnolog:in|PROD|tech+1|a
+Galvaniseur:in|PROD||a
+Metallbildner:in|KUNST|koer+1|a
+Metall- und Glockengießer:in|KUNST|koer+1|a
+Feinoptiker:in|GESH|men-1|a
+Glas- und Porzellanmaler:in|KUNST|kre+1|a
+Glasmacher:in|KUNST|koer+1|a
+Flachglastechnolog:in|PROD||a
+Holzbearbeitungsmechaniker:in|PROD||a
+Holzspielzeugmacher:in|KUNST||a
+Bürsten- und Pinselmacher:in|KUNST||a
+Holzblasinstrumentenmacher:in|KUNST||a
+Handzuginstrumentenmacher:in|KUNST||a
+Bogenmacher:in|KUNST||a
+Sattler:in|TEXT|koer+1|a
+Kürschner:in|TEXT||a
+Seiler:in|TEXT||a
+Polster- und Dekorationsnäher:in|TEXT||c
+Produktveredler:in Textil|TEXT|tech+1|a
+Technische:r Konfektionär:in|TEXT||a
+Psychotherapeut:in|THER|men+1,hilf+1,dat+1,bew-2,emo+1,ge=3,du=3,ds=2,f=sozial|Studium Psychotherapie (Bachelor und Master, ca. 5 Jahre), danach Weiterbildung zur Fachpsychotherapeut:in.
+Heilpädagog:in|SOZ|org+1|Weiterbildung an einer Fachschule (1,5 bis 3 Jahre) nach Ausbildung als Erzieher:in oder Heilerziehungspfleger:in – oder Studium.
+Arbeitserzieher:in|SOZ|hand+2,org+1|Weiterbildung an einer Fachschule nach handwerklicher oder sozialer Ausbildung; Arbeit z. B. in Werkstätten für Menschen mit Behinderung.
+Jugend- und Heimerzieher:in|SOZ|we=2,ab=2|s
+Kunsttherapeut:in|THER|kre+2,hand+1,ge=1|Weiterbildung (berufsbegleitend, ca. 2 bis 4 Jahre) oder Studium; nicht staatlich geregelt – Anbieter genau prüfen.
+Orthoptist:in|THER|bew-1,dat+1|s
+Sport- und Gymnastiklehrer:in|THER|bew+1,vor+1,koer+1|s
+Gestaltungstechnische:r Assistent:in|MEDIA|du=3|Schulische Ausbildung, 2 Jahre (an manchen Schulen mit Fachhochschulreife).
+Informationstechnische:r Assistent:in|IT|du=3|Schulische Ausbildung, 2 Jahre.
+Kaufmännische:r Assistent:in / Wirtschaftsassistent:in|BUERO|du=3|Schulische Ausbildung, 2 Jahre; oft mit Fremdsprachen oder Informationsverarbeitung als Schwerpunkt.
+Fremdsprachenkorrespondent:in|BUERO|men+1,du=3|Schulische Ausbildung, 1 bis 2 Jahre; gute Englischkenntnisse sind Voraussetzung.
+Modedesigner:in (schulisch)|TEXT|kre+2,du=3|Schulische Ausbildung, 2 bis 3 Jahre.
+Umweltschutztechnische:r Assistent:in|LAB|bew+1|s
+Medizinische:r Technolog:in für Veterinärmedizin|LAB|hilf+1|s
+Polizeivollzugsbeamt:in|SICH|druck+1,emo+1,ge=2,du=3,f=|Ausbildung (2,5 Jahre) oder Studium (3 Jahre) bei der Polizei des Landes oder des Bundes; Sporttest und Auswahlverfahren.
+Justizvollzugsbeamt:in|SICH|emo+1,hilf+1,f=|Ausbildung im Justizvollzug, ca. 2 Jahre, mit Bezügen; Auswahlverfahren mit Sporttest.
+Finanzwirt:in (Steuerverwaltung)|OEFF|men-1|Beamtenausbildung im Finanzamt, 2 Jahre, mit Bezügen.
+Verwaltungswirt:in (Beamtenlaufbahn)|OEFF||Beamtenausbildung, ca. 2 Jahre, mit Bezügen; Bewerbung direkt bei Kommune, Land oder Bund.
+Asphaltbauer:in|BAU||d
+Bauwerksabdichter:in|BAU||a
+Berg- und Maschinenmann/-frau|PROD|koer+1|d
+Betonfertigteilbauer:in|PROD|koer+1|a
+Binnenschifffahrtskapitän:in|FAHR|fs=0,rs=2,org+1|d
+Hafenschiffer:in|FAHR|fs=0|a
+Brenner:in|PROD||d
+Chemielaborjungwerker:in|LAB||c
+Edelmetallprüfer:in|LAB||d
+Edelsteinfasser:in|KUNST||d
+Fachkraft für Lederherstellung und Gerbereitechnik|PROD||a
+Fachkraft für Lederverarbeitung|TEXT||d
+Fachkraft für Wasserwirtschaft|UMW|bew+1|a
+Fassadenmonteur:in|BAU||a
+Feinpolierer:in|KUNST||d
+Figurenkeramformer:in|KUNST||d
+Holz- und Bautenschützer:in|AUSBAU||a
+Industrie-Isolierer:in|AUSBAU||a
+Isolierfacharbeiter:in|AUSBAU||c
+Industriekeramiker:in Dekorationstechnik|KUNST||a
+Industriekeramiker:in Modelltechnik|KUNST|dat+1|a
+Industriekeramiker:in Verfahrenstechnik|PROD||a
+Kerzenhersteller:in und Wachsbildner:in|KUNST||a
+Leichtflugzeugbauer:in|MET||d
+Leuchtröhrenglasbläser:in|KUNST||d
+Manufakturporzellanmaler:in|KUNST|kre+1|a
+Pelzveredler:in|TEXT||d
+Produktgestalter:in Textil|TEXT|kre+1,tech+1|a
+Produktprüfer:in Textil|LAB||c
+Prüftechnolog:in Keramik|LAB||a
+Schuhfertiger:in|TEXT||c
+Spielzeughersteller:in|PROD|kre+1|d
+Stanz- und Umformmechaniker:in|MET||c
+Tankwart:in|VERK|tech+1,hand+1,ab=2|a
+Thermometermacher:in|KUNST|dat+1|d
+Verfahrensmechaniker:in für Beschichtungstechnik|PROD||a
+Verfahrensmechaniker:in für Brillenoptik|GESH|men-1|a
+Vorpolierer:in Schmuck- und Kleingeräteherstellung|KUNST||d
+Werkgehilf:in Schmuckwarenindustrie, Taschen- und Armbanduhren|KUNST||d
+Werksteinhersteller:in|PROD||d
+Schädlingsbekämpfer:in|SHK|bew+1,men+1,fs=1|a`.split('\n').map(l=>{const [n,a,m,wg]=l.split('|');const t=AR[a];const v=[...t[0]].map(Number);const c=t[1].split(' ').map(Number),x=t[2].split(' ').map(Number);let f=t[3];
+const j={n,v,g:t[4],w:WG[wg]||wg};CK.forEach((k,i)=>j[k]=c[i]);XK.forEach((k,i)=>j[k]=x[i]);
+if(wg==='s')j.du=3;
+(m?m.split(','):[]).forEach(p=>{let r=p.match(/^(\w+)([+-])(\d)$/);if(r){const i=D.indexOf(r[1]);v[i]=Math.max(0,Math.min(4,v[i]+(r[2]==='+'?1:-1)*r[3]));return}r=p.match(/^(\w+)=(.*)$/);if(r){if(r[1]==='f')f=r[2];else j[r[1]]=+r[2]}});
+j.f=f;return j});
+{const have=new Set(J.map(j=>j.n));J2.forEach(j=>{if(!have.has(j.n))J.push(j)})}
+// üblicher Mindest-Schulabschluss (0 keiner nötig, 1 Hauptschule, 2 mittlerer, 3 Fachhochschulreife, 4 Abitur); duale Ausbildungen haben keine gesetzliche Voraussetzung
+J.push({n:'Erlebnispädagog:in',v:[...'44314311224130343'].map(Number),we:2,ab:1,fs:1,ds:0,rs:1,du:1,ge:1,fr:1,na:0,tz:1,fl:1,f:'bildung',g:'Bildung & Beratung',w:'Zertifikatskurs Erlebnispädagogik (berufsbegleitend, meist 6–12 Monate), oft aufbauend auf pädagogischer oder sozialer Erfahrung. Arbeit bei Jugendhilfe, Kletterparks oder Bildungsstätten.'},
+{n:'Wanderführer:in / Natur- und Landschaftsführer:in',v:[...'44214320123242131'].map(Number),we:2,ab:0,fs:1,ds:0,rs:1,du:1,ge:1,fr:1,na:0,tz:0,fl:2,f:'gastro',g:'Gastronomie & Tourismus',w:'Zertifikat Natur- und Landschaftsführer:in (ca. 70 Stunden) oder Wanderführer-Ausbildung. Meist nebenberuflich oder auf Honorarbasis – als Vollzeitberuf selten.'});
+J.push({n:'Übersetzer:in / Dolmetscher:in',v:[...'12102243032343201'].map(Number),we:1,ab:1,fs:0,ds:4,rs:1,du:3,ge:2,fr:0,na:0,tz:0,fl:2,f:'',g:'Sprache & Übersetzung',w:'Studium Übersetzen oder Dolmetschen – oder staatliche Prüfung für Übersetzer:innen und Dolmetscher:innen, auch berufsbegleitend für Menschen mit sehr guten Sprachkenntnissen.'},
+{n:'Fluglots:in',v:[...'02100344102422412'].map(Number),we:2,ab:2,fs:0,ds:4,rs:0,du:3,ge:3,fr:2,na:2,tz:2,fl:0,f:'',g:'Lager, Logistik & Verkehr',w:'Ausbildung bei der DFS Deutsche Flugsicherung mit Vergütung; Abitur, sehr gutes Englisch und ein anspruchsvolles Auswahlverfahren. Arbeit im Schichtdienst.'});
+const SA={'Fluglots:in':4,'Erzieher:in':2,'Ergotherapeut:in':2,'Physiotherapeut:in':2,'Schulsozialarbeit':3,'Pflegefachfrau/-mann':2,'Notfallsanitäter:in':2,'Operationstechnische:r Assistent:in':2,'Anästhesietechnische:r Assistent:in':2,'Logopäd:in':2,'Podolog:in':2,'Diätassistent:in':2,'Heilerziehungspfleger:in':2,'Familienpfleger:in':2,'Jugend- und Heimerzieher:in':2,'Orthoptist:in':2,'Sport- und Gymnastiklehrer:in':2,'Pharmazeutisch-technische:r Assistent:in':2,'Medizinische:r Technolog:in für Laboratoriumsanalytik':2,'Medizinische:r Technolog:in für Radiologie':2,'Medizinische:r Technolog:in für Funktionsdiagnostik':2,'Medizinische:r Technolog:in für Veterinärmedizin':2,'Biologisch-technische:r Assistent:in':2,'Chemisch-technische:r Assistent:in':2,'Umweltschutztechnische:r Assistent:in':2,'Gestaltungstechnische:r Assistent:in':2,'Informationstechnische:r Assistent:in':2,'Kaufmännische:r Assistent:in / Wirtschaftsassistent:in':2,'Fremdsprachenkorrespondent:in':2,'Modedesigner:in (schulisch)':2,'Medizinische:r Dokumentationsassistent:in':2,'Polizeivollzugsbeamt:in':2,'Finanzwirt:in (Steuerverwaltung)':2,'Verwaltungswirt:in (Beamtenlaufbahn)':2,'Justizvollzugsbeamt:in':1,'Heilpädagog:in':2,'Arbeitserzieher:in':2,'Sozialarbeiter:in / Sozialpädagog:in':3,'Hebamme':3,'Psychotherapeut:in':4};
+J.forEach(j=>j.sa=SA[j.n]||0);
+const FAHRRE=/fahrer|Lokführer|Fahrbetrieb|Zugverkehr|schiff|Fahrlehrer/i;
+const XG=[['soz','Soziales, Betreuung & Erziehung',j=>j.f==='sozial'||(j.f==='bildung'&&j.v[2]>=3)],
+['pfl','Pflege, Medizin & Therapie',j=>j.f==='pflege'],
+['hand','Handwerk, Bau & Technik',j=>j.f==='handwerk'&&!['Natur, Garten & Tiere','Körperpflege'].includes(j.g)&&!/Gärtner|Florist/.test(j.n)],
+['natur','Natur, Garten & Tiere',j=>j.g==='Natur, Garten & Tiere'||/Gärtner|Florist/.test(j.n)],
+['koerp','Körperpflege & Kosmetik',j=>j.g==='Körperpflege'],
+['gastro','Gastronomie, Hotel & Tourismus',j=>j.f==='gastro'],
+['handel','Verkauf & Kundenservice',j=>j.f==='handel'],
+['buero','Büro, Verwaltung & Finanzen',j=>j.f==='buero'||j.f==='finanz'],
+['it','IT, Medien & Marketing',j=>j.f==='it'],
+['log','Lager, Produktion & Logistik',j=>j.f==='logistik'&&j.g!=='Sicherheit & Service'&&!FAHRRE.test(j.n)],
+['fahr','Fahren & Verkehr',j=>FAHRRE.test(j.n)],
+['sich','Sicherheit & Ordnung',j=>j.g==='Sicherheit & Service'],
+['lab','Labor & Naturwissenschaft',j=>j.g==='Labor & Naturwissenschaft'],
+['kreativ','Kunst, Kultur & Kunsthandwerk',j=>j.f==='kreativ'],
+['vertrieb','Außendienst & Vertrieb',j=>j.g==='Beratung & Vertrieb']];
+const SAL=['','einen Hauptschulabschluss','einen mittleren Schulabschluss','die Fachhochschulreife','das Abitur'];
+const EA=()=>A.mode==='ea';
+const EC=[['eh','Wie viel Zeit möchtest du pro Woche ungefähr einbringen?',[['1 bis 2 Stunden',1],['3 bis 5 Stunden',2],['6 bis 10 Stunden',3],['Mehr als 10 Stunden',4]]],
+['erg','Lieber regelmäßig oder ab und zu?',[['Regelmäßig, z. B. jede Woche zur gleichen Zeit',1],['Ab und zu oder projektweise',2],['Beides ist okay',0]]],
+['ort','Wo möchtest du dich engagieren?',[['Vor Ort mit anderen Menschen',1],['Am liebsten online oder von zu Hause',2],['Egal',0]]],
+['fs','Hast du einen Führerschein?',[['Ja',2],['Nein',0]]],
+['geld','Möchtest du dafür eine Aufwandsentschädigung bekommen?',[['Ja, ein kleiner steuerfreier Zuverdienst wäre schön',1],['Ja, gern auch mehr als den steuerfreien Betrag – als richtiger Nebenverdienst',2],['Nicht nötig',0]]]];
+const EGL={not:'Menschen in Notlagen',kind:'Kinder & Jugend',sen:'Senior:innen',ges:'Gesundheit & Hospiz',int:'Geflüchtete & Integration',tier:'Tiere',natur:'Natur & Umwelt',rep:'Handwerk & Reparieren',kultur:'Kultur & Bildung',sport:'Sport & Bewegung',not2:'Notfall- & Katastrophenschutz',dig:'Digitales & Online',pol:'Politik, Gesellschaft & Rechte',verein:'Vereinsarbeit & Organisation'};
+const EXG=Object.entries(EGL).map(([k,l])=>[k,l,j=>j.gk===k]);
+const EAWEITER=`<ul class="notes"><li>Such dir zwei, drei Favoriten aus und frag bei der Freiwilligenagentur oder Ehrenamtsbörse deiner Stadt nach konkreten Stellen – die Beratung ist kostenlos.</li><li>Viele Organisationen bieten einen Schnuppertermin an. Probier es aus, bevor du dich festlegst.</li><li>Sag ehrlich, wie viel Zeit du hast. Ein kleines, verlässliches Engagement ist mehr wert als ein großes, das dich überfordert.</li><li>Für Aufwandsentschädigungen gibt es steuerfreie Pauschalen (Ehrenamts- und Übungsleiterpauschale). Was genau für dich gilt, klärt ein Lohnsteuerhilfeverein oder eine Steuerberatung.</li></ul>`;
+// Ehrenämter: Name | Werte (D-Reihenfolge) | h (Std.-Stufe 1–4) wh (1 tags, 2 abends, 4 Wochenende) rg (1 regelmäßig, 2 projektweise, 3 beides) on (0 vor Ort, 1 beides, 2 online) fs | Bereich | Einstieg
+const EJ=`Tafel – Lebensmittel abholen und ausgeben|33302232302421231|2 5 1 0 0|not|Bei der Tafel vor Ort melden; meist feste Schichten, auch Fahrer:innen werden gesucht.
+Bahnhofsmission|24402221013231233|2 7 1 0 0|not|Kurze Einarbeitung, dann feste Dienste; getragen von Diakonie und Caritas.
+Kleiderkammer oder Sozialkaufhaus|23302331302321231|2 5 1 0 0|not|Einfach anfragen: sortieren, beraten, ausgeben – gut für den Einstieg.
+Kältebus und Hilfe für Obdachlose|44402211023231233|2 2 1 0 0|not|Bei Kältebus-Initiativen oder Straßenambulanzen melden; Einsätze meist abends im Winter.
+Telefonseelsorge|04401112003334314|2 7 1 0 0|not|Kostenlose Ausbildung (ca. 1 Jahr), danach regelmäßige Dienste, auch nachts; anonym.
+Chat-Seelsorge und Online-Krisenberatung|04401113003334314|2 7 1 2 0|dig|Kostenlose Ausbildung, danach Einsätze von zu Hause am Laptop.
+Lese- und Lernpatenschaft (Grundschule)|24304200012322212|1 1 1 0 0|kind|Über Schulen, Bibliotheken oder Mentoring-Programme; meist eine Stunde pro Woche.
+Mentoring für Jugendliche beim Berufseinstieg|24324300013332212|1 3 1 1 0|kind|Patenschaftsprogramme für Schüler:innen; Treffen nach Absprache.
+Hausaufgabenhilfe und Nachhilfe|14304310012332212|2 1 1 1 0|kind|In Jugendzentren, Gemeinden oder Vereinen anfragen.
+Jugendgruppenleitung (z. B. Pfadfinder)|44304411034231332|2 6 1 0 0|kind|Schulung zur Jugendleiter-Card (ca. 40 Stunden); Gruppenstunden und Freizeiten.
+Leihoma oder Leihopa (Großelterndienst)|24302200022322212|2 1 1 0 0|kind|Über Familienzentren oder Großelterndienste vermittelt.
+Besuchsdienst bei Senior:innen|24401100002322213|1 7 1 0 0|sen|Über Wohlfahrtsverbände, Gemeinden oder Seniorennetzwerke: Gespräche, Spaziergänge, Vorlesen.
+Digitalpatenschaft für Senior:innen (Handy, Tablet)|14304224012322311|1 1 1 0 0|sen|In Seniorentreffs oder Bibliotheken; geduldig Technik erklären.
+Freizeitbegleitung im Pflegeheim (Spielen, Singen, Ausflüge)|34302200132322223|2 1 1 0 0|sen|Direkt bei Pflegeheimen oder über Ehrenamtsbörsen anfragen.
+Ehrenamtliche rechtliche Betreuung|13402341003332313|2 1 1 0 0|sen|Betreuungsvereine schulen und begleiten dich; Aufwandspauschale vom Gericht.
+Hospizbegleitung|14401100002334315|2 7 1 0 0|ges|Vorbereitungskurs (ca. 80–100 Stunden) beim Hospizdienst; regelmäßige Supervision.
+Krankenhaus-Besuchsdienst (Grüne Damen und Herren)|34401200002422214|1 1 1 0 0|ges|Über die evangelische oder katholische Krankenhaushilfe; fester Wochentag.
+Selbsthilfegruppe gründen oder leiten|04314400013332313|1 2 1 1 0|ges|Die Selbsthilfe-Kontaktstelle deiner Stadt hilft beim Start.
+Klinikclown|34204100143232224|1 1 1 0 0|ges|Ausbildung bei Klinikclown-Vereinen; künstlerische Erfahrung hilft.
+Blutspendetermine betreuen|33302220102421321|1 7 2 0 0|ges|Beim DRK-Ortsverein melden: Anmeldung und Imbiss bei Spendeterminen.
+Sprachpatenschaft mit Geflüchteten|14304200012332212|1 7 1 0 0|int|Über Integrationsagenturen, Willkommensinitiativen oder Volkshochschulen.
+Begleitung zu Ämtern und Ärzt:innen (Lotsenprojekt)|34404320013232223|2 1 2 0 0|int|Lotsenprojekte von Wohlfahrtsverbänden; jede zusätzliche Sprache ist Gold wert.
+Dolmetschen im Ehrenamt|04203221013232313|1 7 2 1 0|int|Sprachmittler-Pools von Städten und Verbänden; Schulung meist inklusive.
+Tierheim: Gassi gehen und Pflege|42100121302422240|1 5 1 0 0|tier|Beim Tierheim anfragen; kurze Einweisung, danach oft flexibel.
+Pflegestelle für Tiere|11100111203323210|3 7 1 0 0|tier|Tierschutzvereine suchen Pflegestellen für Katzen und Hunde bis zur Vermittlung.
+Wildtierhilfe oder Igelstation|21100231302423220|2 7 3 0 0|tier|Bei lokalen Wildtierstationen oder Igelhilfen melden; oft saisonal.
+Naturschutzgruppe (Biotope pflegen, Bäume pflanzen)|42001221403322240|1 4 2 0 0|natur|NABU, BUND oder lokale Gruppen; Einsätze meist samstags.
+Müllsammelaktionen und Clean-ups|42001310203222230|1 4 2 0 0|natur|Initiativen oder städtische Aktionstage; ganz ohne Vorkenntnisse.
+Gemeinschaftsgarten (Urban Gardening)|33001210424322230|1 5 3 0 0|natur|Gemeinschaftsgärten in der Stadt suchen meist Mitgärtner:innen.
+Foodsharing (Lebensmittel retten)|32001331203322220|1 7 2 0 0|natur|Online registrieren, kurzes Quiz, dann Abholungen bei Betrieben.
+Repair-Café|23102234413332220|1 4 2 0 0|rep|Repair-Cafés suchen Reparierende und Gastgeber:innen; Technikgeschick hilft.
+Fahrradwerkstatt für Kinder oder Geflüchtete|23102124413332230|1 4 2 0 0|rep|Bei Initiativen oder Jugendzentren nachfragen.
+Nähwerkstatt und Upcycling-Projekte|11000122343423320|1 7 2 1 0|rep|Theatervereine, Nähcafés oder Upcycling-Projekte anfragen.
+Theaterverein (Bühne, Technik, Kostüm)|23014312344232222|2 6 2 0 0|kultur|Amateurtheater suchen Spielende und Leute hinter der Bühne.
+Museums- oder Stadtführungen|34224210023232222|1 4 2 0 0|kultur|Museen und Geschichtsvereine bilden ehrenamtliche Guides aus.
+Bürgerbücherei oder Bücherschrank betreuen|11001231012433310|1 5 3 0 0|kultur|Bürgerbüchereien und Stadtteilbibliotheken fragen.
+Chor oder Musikgruppe organisieren|13214400033332222|1 2 1 0 0|kultur|Probenorganisation oder Vorstand; oft mit Übungsleiterpauschale.
+Kurse an der Volkshochschule geben|14204420033332312|2 2 2 0 0|kultur|Gegen Honorar: Thema anbieten, wenn du etwas gut kannst.
+Übungsleitung im Sportverein|44204310023231331|2 6 1 0 0|sport|Übungsleiter-Lizenz über den Landessportbund; Training meist abends.
+Lauftreff oder Spaziergruppe leiten|44104300013232230|1 7 1 0 0|sport|Selbst starten oder bei einem Sportverein andocken.
+Inklusionssport begleiten|44304200023231233|2 4 2 0 0|sport|Bei Behindertensportverbänden oder Special Olympics melden.
+Freiwillige Feuerwehr|41100223303331341|2 7 1 0 0|not2|Grundausbildung bei der örtlichen Feuerwehr; Übungen meist abends.
+Technisches Hilfswerk (THW)|31000234403331341|2 6 1 0 0|not2|Grundausbildung im Ortsverband: Technik, Logistik oder Verpflegung.
+Sanitätsdienst bei Veranstaltungen|43400212203331333|2 6 2 0 0|not2|Sanitätsausbildung bei DRK, Maltesern oder Johannitern; Einsätze bei Konzerten und Sportfesten.
+Website und Social Media für einen Verein|01111234043333300|1 7 2 2 0|dig|Vereine suchen fast immer jemanden dafür – einfach fragen oder Ehrenamtsbörsen nutzen.
+Wikipedia oder OpenStreetMap mitgestalten|00000143034334400|1 7 2 2 0|dig|Konto anlegen und loslegen; ganz flexibel von zu Hause.
+Online-Nachhilfe|04304220012332312|1 7 1 2 0|dig|Plattformen für kostenlose Online-Nachhilfe suchen Freiwillige.
+Schöff:in am Gericht|04001231002432311|1 1 2 0 0|pol|In der Bewerbungsphase bei der Stadt bewerben; Amtszeit 5 Jahre.
+Wahlhelfer:in|13001331002421320|1 4 2 0 0|pol|Bei der Stadt melden; meist ein Sonntag, mit Erfrischungsgeld.
+Engagement in Partei, Gewerkschaft oder Initiative|24124400023232222|1 2 2 0 0|pol|Einfach zu offenen Treffen gehen; Themen gibt es von Klima bis Mieten.
+Frauenprojekte und Gleichstellung|24314310023332224|1 3 2 1 0|pol|Bei Frauenberatungsstellen, Frauenhäusern oder feministischen Initiativen fragen.
+Vorstand oder Kasse in einem Verein|03113442002422311|1 2 1 1 0|verein|Viele Vereine suchen Vorstände: Organisation, Finanzen, Sitzungen.
+Feste und Veranstaltungen mitorganisieren|34114410034231222|1 6 2 0 0|verein|Stadtteilfeste, Vereine oder Kulturzentren suchen Orga-Helfer:innen.
+Bürgerbus fahren|31101222203321320|2 1 1 0 2|verein|Bürgerbusvereine bilden aus; Führerschein und Personenbeförderungsschein nötig.
+Kreativkurse leiten (Malen, Töpfern, Nähen)|13204210442232111|1 3 3 0 0|kultur|Familienzentren, Kulturvereine oder Mehrgenerationenhäuser fragen. Eigene Räume? Dann eine Kooperation mit einem gemeinnützigen Verein prüfen, der dich beauftragt.
+Yoga-, Entspannungs- oder Fitnesskurse im Verein|33204210122333121|1 6 1 0 0|sport|Kursleiter- oder Trainerlizenz, dann bei Sportvereinen oder der Volkshochschule anbieten.
+Rehasport-Übungsleitung|33304220111322122|2 3 1 0 0|sport|Rehasport-Lizenz über den Behinderten- und Rehabilitationssportverband; Kurse in Vereinen.
+Ferienbetreuung und Ferienfreizeiten|44303310234120332|3 5 2 0 0|kind|Kommunen, Kirchengemeinden und Jugendverbände suchen jedes Jahr Betreuer:innen; oft mit Jugendleiter-Card.
+Betreuung im Offenen Ganztag (nebenberuflich)|34303210233220323|3 1 1 0 0|kind|Träger der Offenen Ganztagsschule fragen; stundenweise am Nachmittag.
+Musikunterricht an einer Musikschule oder im Verein|13204221242333101|2 3 1 0 0|kultur|Öffentliche Musikschulen und Musikvereine suchen nebenberufliche Lehrkräfte.
+Chorleitung|14124310042331201|1 2 1 0 0|kultur|Gemeinde- und Vereinschöre suchen oft eine Leitung; musikalische Vorbildung nötig.
+Erste-Hilfe-Ausbilder:in|23314221212322212|1 6 2 0 0|not2|Ausbildung bei DRK, Maltesern oder Johannitern; danach Kurse abends oder am Wochenende.
+Betreuungsgruppe für Menschen mit Demenz|23402210232322113|1 1 1 0 0|sen|Schulung (ca. 30–40 Stunden) bei Alzheimer-Gesellschaften oder Wohlfahrtsverbänden.
+Schwimmkurse für Kinder|43303210112320232|1 6 1 0 0|sport|Bei Schwimmvereinen oder der DLRG; Rettungsschwimmabzeichen und Übungsleiterlizenz.
+Backen und Kochen für soziale Einrichtungen|13301210332232111|1 7 3 0 0|sen|Seniorenheime, Stadtteilcafés und Tafeln freuen sich über Kuchen oder Kochaktionen – einfach anfragen.
+Musik machen im Seniorenheim oder Hospiz|13303100142232102|1 7 3 0 0|sen|Pflegeheime, Hospize und Kliniken freuen sich über Singen, Musik oder Vorlesen – meist reicht ein Anruf.
+Wanderführer:in im Wander- oder Heimatverein|43203310013232131|1 4 2 0 0|sport|Wandervereine bilden Wanderführer:innen aus, meist an Wochenenden.
+Kletter- und Outdoorgruppen begleiten (z. B. Alpenverein)|43303311213221342|2 4 2 0 0|sport|Sektionen des Alpenvereins und Kletterhallen bilden Gruppenleiter:innen und Übungsleiter:innen aus.
+Tanzgruppe oder Tanzkurs im Verein leiten|43214200042231131|1 6 1 0 0|sport|Sport- und Tanzvereine suchen Kursleitungen; eine Übungsleiter-Lizenz ist möglich.
+Mathe-Nachhilfe und Lernhilfe|03304141011333101|1 3 1 1 0|kind|Hausaufgabenhilfen, Schulen und Online-Plattformen suchen besonders oft Hilfe in Mathe.
+Fotografieren für Vereine und Initiativen|22100213243142111|1 4 2 0 0|kultur|Vereine, Feste und Initiativen brauchen Fotos für Website und Social Media – einfach anbieten.`.split('\n').map(l=>{const [n,v,c,gk,w]=l.split('|');const [h,wh,rg,on,fs]=c.split(' ').map(Number);return{n,v:[...v].map(Number),h,wh,rg,on,fs,gk,g:EGL[gk],w,f:'',sa:0}});
+const EP={'Wanderführer:in im Wander- oder Heimatverein':'ul','Kletter- und Outdoorgruppen begleiten (z. B. Alpenverein)':'ul','Tanzgruppe oder Tanzkurs im Verein leiten':'ul','Mathe-Nachhilfe und Lernhilfe':'ul','Hausaufgabenhilfe und Nachhilfe':'ul','Jugendgruppenleitung (z. B. Pfadfinder)':'ul','Freizeitbegleitung im Pflegeheim (Spielen, Singen, Ausflüge)':'ul','Ehrenamtliche rechtliche Betreuung':'ul','Klinikclown':'ul','Übungsleitung im Sportverein':'ul','Inklusionssport begleiten':'ul','Kurse an der Volkshochschule geben':'ul','Kreativkurse leiten (Malen, Töpfern, Nähen)':'ul','Yoga-, Entspannungs- oder Fitnesskurse im Verein':'ul','Rehasport-Übungsleitung':'ul','Ferienbetreuung und Ferienfreizeiten':'ul','Betreuung im Offenen Ganztag (nebenberuflich)':'ul','Musikunterricht an einer Musikschule oder im Verein':'ul','Chorleitung':'ul','Erste-Hilfe-Ausbilder:in':'ul','Betreuungsgruppe für Menschen mit Demenz':'ul','Schwimmkurse für Kinder':'ul','Chor oder Musikgruppe organisieren':'ea','Museums- oder Stadtführungen':'ea','Sanitätsdienst bei Veranstaltungen':'ea','Vorstand oder Kasse in einem Verein':'ea','Bürgerbus fahren':'ea','Besuchsdienst bei Senior:innen':'ea'};
+EJ.forEach(j=>j.p=EP[j.n]||'');
+const PAUSCHI=`<p>Für manche Tätigkeiten im Ehrenamt oder nebenbei darfst du eine Aufwandsentschädigung bekommen, ohne Steuern und Sozialabgaben darauf zu zahlen (Stand: 2026).</p><ul><li><b>Übungsleiterpauschale: bis 3.300 € im Jahr</b> – umgerechnet 275 € im Monat. Für Tätigkeiten, bei denen du andere ausbildest, unterrichtest, betreust, künstlerisch anleitest oder pflegst – zum Beispiel als Trainer:in, Kursleitung, Chorleitung oder in der Betreuung.</li><li><b>Ehrenamtspauschale: bis 960 € im Jahr</b> – umgerechnet 80 € im Monat. Für andere ehrenamtliche Aufgaben, etwa Organisation, Kasse oder Fahrdienste.</li><li><b>Nur für bestimmte Auftraggeber:</b> Du musst für eine gemeinnützige, mildtätige oder kirchliche Einrichtung (z. B. einen gemeinnützigen Verein oder eine Kirchengemeinde) oder eine öffentliche Stelle (z. B. Volkshochschule, Schule, Stadt) tätig sein. Für ein privates Unternehmen, eine Partei oder ein eigenes Kursangebot gilt die Pauschale nicht – das ist dann eine normale, steuerpflichtige Nebentätigkeit.</li><li><b>Nur nebenberuflich:</b> höchstens etwa ein Drittel einer Vollzeitstelle. Einen Hauptberuf brauchst du nicht – auch Arbeitsuchende, Studierende oder Rentner:innen können die Pauschalen nutzen.</li><li><b>Kombinieren:</b> Für zwei verschiedene Tätigkeiten kannst du beide Pauschalen nutzen, für dieselbe Tätigkeit nur eine.</li><li><b>Mehr verdienen ist erlaubt:</b> Die Pauschalen sind Freibeträge, keine Obergrenzen. Alles darüber wird ganz normal versteuert. Die Beträge gelten pro Person und Jahr – auch wenn du für mehrere Einrichtungen tätig bist.</li><li><b>So läuft es ab:</b> Die Einrichtung zahlt dir die Entschädigung und lässt dich meist schriftlich bestätigen, dass du die Pauschale nicht schon anderswo ausschöpfst. In deiner Steuererklärung gibst du die Einnahmen trotzdem an.</li><li><b>Eigene Räume, eigene Kurse?</b> Dann lohnt sich eine Kooperation mit einem gemeinnützigen Verein, einem Familienzentrum oder der Volkshochschule, die dich für die Kurse beauftragt – oder die Gründung eines eigenen gemeinnützigen Vereins.</li><li><b>Wenn du Leistungen beziehst</b> (z. B. Bürgergeld, Arbeitslosengeld, Krankengeld oder Rente): Dafür gelten eigene Anrechnungsregeln. Frag vorher beim Jobcenter, der Arbeitsagentur, der Krankenkasse oder der Rentenversicherung nach.</li></ul><p class="small">Diese Informationen sind eine allgemeine Orientierung und keine Steuer- oder Rechtsberatung. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir keine Haftung. Für deinen Einzelfall wende dich an einen Lohnsteuerhilfeverein, eine Steuerberatung oder dein Finanzamt.</p>`;
+const MEHR=`<div class="card" style="margin-top:36px"><h2>Mehr verdienen als die Pauschale</h2><p>Du möchtest mehr dazuverdienen, als steuerfrei möglich ist? Das geht, zum Beispiel so:</p><ul><li><b>Pauschale plus Minijob:</b> Viele Vereine und Einrichtungen zahlen die steuerfreie Pauschale und darüber hinaus einen Minijob.</li><li><b>Selbstständig nebenher:</b> Kurse oder Angebote auf eigene Rechnung. Dann meldest du die Tätigkeit beim Finanzamt; ist sie gewerblich, brauchst du zusätzlich einen Gewerbeschein.</li></ul><p>Alles über der Pauschale ist ganz normal steuerpflichtig, je nach Weg auch sozialversicherungspflichtig. Wenn du Leistungen beziehst (z. B. Bürgergeld, Arbeitslosengeld, Krankengeld oder Rente), kläre vorher, wie viel angerechnet wird.</p><p class="small">Allgemeine Orientierung, keine Steuer- oder Rechtsberatung. Für deinen Einzelfall: Lohnsteuerhilfeverein, Steuerberatung oder Finanzamt.</p></div>`;
+const PAUSCH=`<div class="card" style="margin-top:36px"><h2>Geld fürs Engagement: Was steuerfrei bleibt</h2>${PAUSCHI}</div>`;
+// Sprachen und Programmieren
+const LANGS=['Englisch','Russisch','Türkisch','Arabisch','Polnisch','Ukrainisch','Französisch','Spanisch','Italienisch','Persisch','Kurdisch','Gebärdensprache','Andere Sprache'];
+const CODES=['HTML & CSS','JavaScript','Python','SQL / Datenbanken','Andere Programmiersprache'];
+const LANG2=/Fremdsprachenkorrespondent|Übersetzer|Dolmetsch|Fluglots|Flugbegleiter|Reiseleiter/;
+const LANG1=/Luftverkehr|Tourismus|Hotel|Groß- und Außenhandel|Spedition|Schifffahrt|Gäste- und Stadtführer|Hafen|Kundenservice|Dialogmarketing|E-Commerce|Sprachpatenschaft|Lotsenprojekt|Museums|Arbeitsmarktdienst|Verkehrsservice|Medizinische Fachangestellte|Pflegefach|Begleitung zu Ämtern|Mentoring|Krankenkassen|Jobcoach/;
+const CODE2=/Fachinformatiker|Softwareentwickler|Informationstechnische|Webdesigner|Website und Social Media/;
+const CODE1=/Digitalisierungsmanagement|IT-System|E-Commerce|Online-Redakteur|Mediengestalter|Marketing|Wikipedia|Software- und Produkttrainer|Automatisierungstechnik|^Mechatroniker:in$|Gestalter:in für immersive|Online-Nachhilfe/;
+const TAL=[['musik','Singen oder ein Instrument spielen',/Musik|Chor|instrument|Klavier|Orgelbau|Geigenbau|Bühnenmaler|Veranstaltungstechnik/,/Chor|Musik|Klinikclown|Pflegeheim/],
+['tanz','Tanzen',/Fitness|Gymnastik|Sportfachmann/,/Tanz|Yoga|Fitness|Inklusionssport|Theaterverein/],
+['zeichnen','Zeichnen, Malen, Gestalten',/Mediengestalter|Gestalter|Designer|Maler|Produktdesigner|Bauzeichner|Florist|Raumausstatter|Webdesigner|Kunsttherapeut|Vergolder|Keramiker/,/Kreativkurse|Nähwerkstatt|Theaterverein|Website/],
+['schreiben','Schreiben und Texte formulieren',/Redakteur|Marketing|Medienkauf|Buchhändler|Dialogmarketing|Fremdsprachen|Übersetzer/,/Website|Wikipedia|Lese- und Lern|Vorstand|Online-Krisen/],
+['mathe','Rechnen, Mathe, logisches Denken',/Softwareentwickler|Fachinformatiker|Steuerfach|Buchhalter|Bankkauf|Investment|Vermessung|Geomatiker|laborant|prüfer|Fluglots|Elektroniker|Systemplaner|Finanzwirt/,/Mathe|Nachhilfe|Vorstand oder Kasse/],
+['backen','Kochen oder Backen',/Koch|Bäcker|Konditor|Küche|Gastronomie|Hauswirtschaft|Diätassistent|Fleischer|Lebensmittel/,/Backen|Tafel|Feste|Foodsharing/],
+['wandern','Wandern, Natur, draußen sein',/Forstwirt|Gärtner|Landwirt|Revierjäger|Reiseleiter|Stadtführer|Wanderführer|Erlebnispädagog|Tierpfleger|Pferdewirt|Fischwirt|Straßenwärter/,/Wander|Naturschutz|Müllsammel|Gemeinschaftsgarten|Spaziergruppe|Wildtier/],
+['klettern','Klettern, Outdoor, Abenteuer',/Erlebnispädagog|Feuerwehr|Gerüstbauer|Dachdecker|Zimmerer/,/Kletter|Jugendgruppen|Ferienbetreuung|Freiwillige Feuerwehr|Technisches Hilfswerk/],
+['sport','Sport und Bewegung',/Fitness|Sport|Physiotherap|Bäderbetrieb|Rettungs|Polizei|Erlebnispädagog/,/Übungsleitung|Lauftreff|Schwimm|Rehasport|Inklusionssport|Yoga|Tanz/],
+['tuefteln','Basteln, Reparieren, Tüfteln',/Mechatroniker|Mechaniker|Elektroniker|Monteur|Tischler|Feinwerk|Uhrmacher|Zweirad|Fahrrad/,/Repair|Fahrradwerkstatt|Technisches Hilfswerk/],
+['handarbeit','Nähen, Stricken, Handarbeit',/schneider|Modist|Textil|Polster|Raumausstatter|Sattler|Segelmacher/,/Nähwerkstatt|Kreativkurse/],
+['tiere','Umgang mit Tieren',/Tier|Pferdewirt|Revierjäger|Fischwirt/,/Tierheim|Pflegestelle für Tiere|Wildtier/],
+['zuhoeren','Zuhören und für andere da sein',/Sozial|Erzieher|Heilerziehung|Pflege|Betreuung|Genesungsbegleit|Jobcoach|Psychotherap/,/Seelsorge|Besuchsdienst|Hospiz|Krankenhaus-Besuch|Selbsthilfe/],
+['auftreten','Auftreten, Humor, Schauspielern',/Trainer|Dozent|Reiseleiter|Stadtführer|Einzelhandel|Pharmareferent|Erlebnispädagog/,/Theaterverein|Klinikclown|Museums|Stadtführungen/],
+['foto','Fotografieren oder Filmen',/Fotograf|Bild und Ton|Videoeditor|Mediengestalter|immersive/,/Fotografieren|Website und Social Media/],
+['digital','Gaming, Computer, neue Technik',/Fachinformatiker|IT-System|E-Commerce|immersive|Digitalisierung/,/Digitalpatenschaft|Website|Online/]];
+function talent(j,why){const t=TAL.filter(x=>(A.tal||[]).includes(x[0])&&(EA()?x[3]:x[2]).test(j.n));if(!t.length)return 0;
+ why.push([8,(EA()?'du kannst hier dein Talent einbringen: ':'passt zu deinem Talent: ')+t.map(x=>x[1]).join(', ')]);return EA()?Math.min(10,t.length*6):Math.min(6,t.length*3)}
+function sprCode(j,pen,why){const nl=(A.lang||[]).length,sp=A.spf==null?1:A.spf,nc=(A.code||[]).length;let add=0;
+ const l2=LANG2.test(j.n),l1=!l2&&LANG1.test(j.n);
+ if(l2){if(nl===0&&sp===0)pen(12,'setzt sehr gute Fremdsprachenkenntnisse voraus');else if(nl>0||sp===2){add+=Math.min(8,nl*3+sp*2);why.push([9,'deine Sprachkenntnisse sind hier gefragt'])}}
+ else if(l1&&nl>0){add+=3;why.push([7,'Fremdsprachen sind hier ein Plus'])}
+ const c2=CODE2.test(j.n),c1=!c2&&CODE1.test(j.n);
+ if(nc>0&&(c2||c1)){add+=c2?Math.min(8,nc*3):3;why.push([9,'deine Programmierkenntnisse helfen dir hier'])}
+ return add}
+function eaExtra(){return `<div class="q"><p>Wann hast du Zeit?<span class="tag">Mehrfachauswahl</span></p><div class="opts">${[[1,'Werktags tagsüber'],[2,'Werktags abends'],[4,'Am Wochenende']].map(([b,l])=>`<button class="opt ${(A.ewz||0)&b?'on':''}" data-ew="${b}">${l}</button>`).join('')}</div></div><div class="q"><p>Gibt es Bereiche, die für dich nicht infrage kommen?<span class="tag">Mehrfachauswahl, freiwillig</span></p><div class="opts">${EXG.map(([k,l])=>`<button class="opt ${(A.ens||[]).includes(k)?'on':''}" data-ens="${k}">${esc(l)}</button>`).join('')}</div></div>`}
+
+const K='berufskompass-v1';let A={},step=-1;
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s){A=s.A||{};step=s.step??-1}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({A,step:typeof step==='number'?step:back}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const total=()=>Q.length+(EA()?EC:C).length+(EA()?0:B.length)+1+visLS().length;
+const answered=()=>Q.filter((q,i)=>A['l'+i]!=null).length+(EA()?EC:C).filter(c=>A[c[0]]!=null).length+(EA()?[]:B).filter(c=>A[c[0]]!=null).length+(A.pf?1:0)+visLS().filter(c=>A[c[0]]!=null).length;
+
+function compass(deg){return `<div class="cw"><svg class="cmp" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="2 8"/><text x="95" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="16" fill="var(--ink)">N</text><g class="needle" id="ndl" style="transform:rotate(${deg}deg)"><path d="M95 30 L106 95 L95 102 L84 95Z" fill="var(--acc)"/><path d="M95 160 L106 95 L95 88 L84 95Z" fill="var(--south)"/></g><circle cx="95" cy="95" r="7" fill="var(--ink)"/></svg></div>`}
+const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.toggle('bew',!RM());
+function swing(el,from,to){if(!el)return;if(RM()){el.style.transform=`rotate(${to}deg)`;return}const t0=performance.now();const f=now=>{const t=(now-t0)/1000;el.style.transform=`rotate(${to+(from-to)*Math.exp(-2.4*t)*Math.cos(6.5*t)}deg)`;if(t<3)requestAnimationFrame(f);else el.style.transform=`rotate(${to}deg)`};requestAnimationFrame(f)}
+// Einstellungen: Design und Schriftgröße (nur auf diesem Gerät gespeichert)
+const TK='berufskompass-design',FK='berufskompass-schrift',FS=[87.5,100,125,150,175],FSL=['A−','A','A+','A++','A+++'],FSN=['Schrift kleiner','Normale Schrift','Schrift größer','Schrift sehr groß','Schrift am größten'];
+let fsi=1;try{const t=localStorage.getItem(TK);if(t)document.documentElement.dataset.theme=t;const f=+localStorage.getItem(FK);if(FS[f])fsi=f}catch(e){}
+const applyFs=()=>document.documentElement.style.setProperty('--fs',FS[fsi]+'%');applyFs();
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+function util(){const d=isDark();return `<div class="util noprint"><div class="wrap"><button class="ub" id="aa" aria-expanded="false" aria-controls="ap"><span aria-hidden="true">Aa</span><span class="sr-only">Schriftgröße ändern</span></button><button class="ub" id="thm" aria-label="${d?'Helles Design einschalten':'Dunkles Design einschalten'}">${d?SUN:MOON}</button></div><div class="wrap"><div class="ap" id="ap" role="group" aria-label="Schriftgröße" hidden><span class="small">Schriftgröße</span><div class="apz">${FSL.map((l,i)=>`<button class="ub" data-fsi="${i}" aria-label="${FSN[i]}" aria-pressed="${i===fsi}">${l}</button>`).join('')}</div></div></div></div>`}
+function bindUtil(){const aa=document.getElementById('aa'),ap=document.getElementById('ap');
+ if(aa)aa.onclick=()=>{const o=ap.hidden;ap.hidden=!o;aa.setAttribute('aria-expanded',o)};
+ app.querySelectorAll('[data-fsi]').forEach(b=>b.onclick=()=>{fsi=+b.dataset.fsi;applyFs();try{localStorage.setItem(FK,fsi)}catch(e){}app.querySelectorAll('[data-fsi]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.fsi===fsi))});
+ const t=document.getElementById('thm');if(t)t.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(TK,n)}catch(e){}const d=isDark();t.innerHTML=d?SUN:MOON;t.setAttribute('aria-label',d?'Helles Design einschalten':'Dunkles Design einschalten')}}
+// Vorlesen über die Sprachausgabe des Geräts; Stimmen, die auf dem Gerät laufen, werden bevorzugt
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const canSay=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let sayBtn=null;
+function sayReset(){if(sayBtn){sayBtn.setAttribute('aria-pressed','false');sayBtn.lastChild.textContent='Vorlesen'}sayBtn=null}
+function say(text,btn){const ss=window.speechSynthesis;if(sayBtn===btn){ss.cancel();sayReset();return}ss.cancel();sayReset();
+ const u=new SpeechSynthesisUtterance(text.replace(/\b(Vorlesen|Stopp)\b/g,'').replace(/\s+/g,' ').trim());u.lang='de-DE';u.rate=.95;
+ const vs=ss.getVoices().filter(v=>/^de/i.test(v.lang));const v=vs.find(v=>v.localService)||vs[0];if(v)u.voice=v;
+ u.onend=u.onerror=()=>{if(sayBtn===btn)sayReset()};sayBtn=btn;btn.setAttribute('aria-pressed','true');btn.lastChild.textContent='Stopp';ss.speak(u)}
+const sayHtml='<button type="button" class="say noprint" aria-pressed="false">'+SPK+'<span>Vorlesen</span></button>';
+function addSay(){if(!canSay())return;try{speechSynthesis.getVoices()}catch(e){}
+ app.querySelectorAll('.q').forEach(q=>{q.insertAdjacentHTML('afterbegin',sayHtml);q.firstChild.onclick=e=>say(q.innerText,e.currentTarget)});
+ app.querySelectorAll('.card').forEach(c=>{if(c.tagName==='DETAILS')return;c.insertAdjacentHTML('beforeend',sayHtml);c.lastChild.onclick=e=>say(c.innerText,e.currentTarget)});
+ app.querySelectorAll('section h2, .legal h2').forEach(h=>{if(h.closest('.q,.card,.cg'))return;const parts=[h];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&!n.matches('.q,.nav,.cg,.card,.mini,.prof,.al,.noprint,#rb,#kids')){parts.push(n);n=n.nextElementSibling}
+  if(parts.length<2)return;h.insertAdjacentHTML('afterend',sayHtml);const b=h.nextElementSibling;b.onclick=e=>say(parts.map(x=>x.innerText).join('. '),e.currentTarget)})}
+function syncPressed(){app.querySelectorAll('.opt,.lk button,.skip').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')))}
+
+
+function start(){
+const has=answered()>0;
+app.innerHTML=`<section class="band hero"><div class="in"><div><h1>Berufskompass</h1><p class="claim">Finde deine Richtung.</p><p>Ein ausführlicher Selbsttest, der nach deinen Stärken, Bedürfnissen und deinem Lebensrahmen fragt – und dir am Ende konkrete Vorschläge macht, mit Begründung und Weg dorthin.</p>
+<p class="small">Offen für alle.</p><div class="row">${has?`<button class="btn" id="go">Weitermachen</button><button class="btn ghost" id="res">Neu beginnen</button>`:''}</div></div>${compass(-140)}</div></section>
+<section class="band"><div class="wrap"><h2>Bevor du startest</h2><ul class="notes">
+<li><b>Dauer:</b> etwa 60 bis 90 Minuten mit den offenen Fragen. Du kannst jederzeit Pause machen – deine Antworten bleiben in diesem Browser gespeichert.</li>
+<li><b>Deine Daten:</b> Nichts wird verschickt oder gespeichert, außer auf deinem eigenen Gerät. Du entscheidest, ob und mit wem du dein Ergebnis teilst.</li>
+<li><b>Persönliche Fragen</b> sind als „freiwillig“ markiert. Jede Frage kannst du überspringen.</li>
+<li><b>Kein Gutachten:</b> Das Ergebnis ist eine Orientierung und eine gute Grundlage für das Gespräch mit deiner Berufstrainerin, deinem Reha-Berater oder der Arbeitsagentur – keine Diagnose und keine Garantie.</li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Wie der Berufskompass entstanden ist</h2><p>Den Berufskompass habe ich während meiner eigenen Zeit im <a href="https://www.btz-koeln.de" target="_blank" rel="noopener" style="color:inherit">BTZ Berufliches Trainingszentrum Köln</a> in Ehrenfeld entwickelt. Nach einer längeren Krankheitsphase wollte ich zurück ins Arbeitsleben – und habe dort erlebt, wie viel gute Begleitung ausmacht.</p><p>Dabei habe ich gemerkt, wie schwer es vielen Mitteilnehmenden fällt, eine neue berufliche Richtung zu finden. Die gängigen Online-Tests waren mir dafür zu oberflächlich. Deshalb fragt dieser Test auch nach deinem Lebensrahmen, deiner Belastbarkeit und dem, was dich Kraft kostet.</p><p><b>Du kommst nicht aus einer Reha?</b> Kein Problem: Der Test funktioniert genauso nach der Schule, nach der Elternzeit oder für einen Berufswechsel. Fragen, die nicht zu dir passen, kannst du einfach überspringen.</p><details class="card"><summary style="cursor:pointer;font-weight:700">Gut zu wissen: Bis zu 3.300 € im Jahr steuerfrei dazuverdienen</summary>${PAUSCHI}</details></div></section>${has?'':`<section class="band choose"><div class="wrap"><h2>Womit möchtest du starten?</h2><div class="cg"><div><h3>Beruf finden</h3><p>Für den Neustart – nach der Schule, nach der Elternzeit, nach einer Krankheit oder in der beruflichen Reha. Über 400 Berufe, Umschulungen und Quereinstiege.</p><button class="btn" id="go">Berufstest starten</button></div><div><h3>Ehrenamt oder Nebentätigkeit</h3><p>Für alle, die neben Job oder Alltag etwas Sinnvolles suchen – mit Infos zur steuerfreien Aufwandsentschädigung.</p><button class="btn" id="goea">Engagement-Test starten</button></div></div></div></section>`}`;
+document.getElementById('go').onclick=()=>{if(!has)A.mode='job';step=Math.max(0,step);moved=true;save();render()};const ge=document.getElementById('goea');if(ge)ge.onclick=()=>{A.mode='ea';step=0;moved=true;save();render()};
+swing(document.getElementById('ndl'),-140,0);
+const r=document.getElementById('res');if(r)r.onclick=()=>{if(r.dataset.c){A={};step=0;save();render()}else{r.dataset.c=1;r.textContent='Wirklich alle Antworten löschen?'}};
+}
+
+const LK=['trifft gar nicht zu','eher nicht','teils, teils','eher ja','trifft voll zu'];
+function section(){
+const qs=Q.map((q,i)=>({...q,i})).filter(q=>q.s===step);
+let body='';
+const opt=([id,t,o,c,x])=>`<div class="q"><p>${esc(t)}${x?'<span class="tag">freiwillig</span>':''}</p><div class="opts">${o.map(([l,v])=>`<button class="opt ${A[id]===v?'on':''}" data-c="${id}" data-v="${v}">${esc(l)}</button>`).join('')}</div></div>`;
+if(step===0)body=opt(LS[0])+`<div id="kids" ${A.ki===1?'':'hidden'}>${LS.filter(q=>q[3]).map(opt).join('')}</div>`+LS.filter(q=>!q[3]&&q[0]!=='ki'&&!(EA()&&q[0]==='bl')).map(opt).join('');
+else if(step===1&&EA())body=EC.map(opt).join('')+eaExtra();
+else if(step===1)body=C.map(opt).join('')+`<div class="q"><p>Gibt es Bereiche, die für dich nicht (mehr) infrage kommen – auch wenn du sie vielleicht gut kannst?<span class="tag">Mehrfachauswahl, freiwillig</span></p><p class="small" style="font-weight:400">Zum Beispiel, weil dich die Arbeit dort krank gemacht hat oder du sie körperlich nicht mehr schaffst. Wenn nichts davon zutrifft, lass einfach alles frei.</p><div class="opts">${XG.map(([k,l])=>`<button class="opt ${(A.nx||[]).includes(k)?'on':''}" data-nx="${k}">${esc(l)}</button>`).join('')}</div></div>`;
+else if(step===2)body=`<div class="q"><p>In welchem Bereich hast du zuletzt (oder am längsten) gearbeitet?</p><div class="opts">${PF.map(f=>`<button class="opt ${A.pf===f[0]?'on':''}" data-pf="${f[0]}">${esc(f[1])}</button>`).join('')}</div></div>
+<div class="q"><p>Was war deine letzte Tätigkeit oder Berufsbezeichnung?</p><textarea data-t="lj" style="min-height:56px" aria-label="Letzte Tätigkeit">${esc(A.lj||'')}</textarea></div>
+<div id="rb"></div>${(EA()?[]:B).map(opt).join('')}
+<div class="q"><p>Welche Sprachen sprichst du außer Deutsch – mindestens so, dass du dich im Alltag verständigen kannst?<span class="tag">Mehrfachauswahl, freiwillig</span></p><div class="opts">${LANGS.map(l=>`<button class="opt ${(A.lang||[]).includes(l)?'on':''}" data-lang="${esc(l)}">${esc(l)}</button>`).join('')}</div></div>
+<div class="q"><p>Wie leicht fallen dir Sprachen?<span class="tag">freiwillig</span></p><div class="opts">${[['Sehr leicht – ich lerne gern neue Sprachen',2],['Ganz normal',1],['Eher schwer',0]].map(([l,v])=>`<button class="opt ${A.spf===v?'on':''}" data-c="spf" data-v="${v}">${l}</button>`).join('')}</div></div>
+<div class="q"><p>Kannst du programmieren oder Webseiten bauen?<span class="tag">Mehrfachauswahl, freiwillig</span></p><div class="opts">${CODES.map(l=>`<button class="opt ${(A.code||[]).includes(l)?'on':''}" data-code="${esc(l)}">${esc(l)}</button>`).join('')}</div></div>
+<div class="q"><p>Was kannst du besonders gut oder machst du richtig gern – auch in deiner Freizeit?<span class="tag">Mehrfachauswahl, freiwillig</span></p><p class="small" style="font-weight:400">Talente und Hobbys sagen viel darüber, was dir liegt. Bei Ehrenämtern zählen sie stark, bei Berufen geben sie einen kleinen Hinweis.</p><div class="opts">${TAL.map(t=>`<button class="opt ${(A.tal||[]).includes(t[0])?'on':''}" data-tal="${t[0]}">${esc(t[1])}</button>`).join('')}</div></div>
+<div class="q"><p>Welche Erfahrungen hast du außerhalb des Berufs gesammelt? (z. B. Ehrenamt, Nebenjob, Familie, Hobby)<span class="tag">freiwillig</span></p><textarea data-t="ex" aria-label="Weitere Erfahrungen">${esc(A.ex||'')}</textarea></div>`;
+else if(step===RS)body=R.map((t,i)=>`<div class="q"><p>${esc(t)}<span class="tag">freiwillig</span></p><textarea data-r="${i}" aria-label="${esc(t)}">${esc(A['r'+i]||'')}</textarea></div>`).join('');
+else body=qs.map(q=>`<div class="q"><p>${esc(q.t)}${q.x?'<span class="tag">freiwillig</span>':''}</p><div class="lk" role="group" aria-label="${esc(q.t)}">${LK.map((l,v)=>`<button class="${A['l'+q.i]===v?'on':''}" data-l="${q.i}" data-v="${v}" aria-label="${l}">${l}</button>`).join('')}</div><button class="skip ${A['l'+q.i]===-1?'on':''}" data-l="${q.i}" data-v="-1">${A['l'+q.i]===-1?'übersprungen':'überspringen'}</button></div>`).join('');
+app.innerHTML=`<div class="top"><div class="wrap"><div class="tl"><svg class="mc" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84" fill="none" stroke="var(--acc)" stroke-width="10"/><g id="mcn"><path d="M95 24 L110 95 L95 104 L80 95Z" fill="var(--acc)"/><path d="M95 166 L110 95 L95 86 L80 95Z" fill="var(--south)"/></g></svg><span class="small"><b>Etappe ${step+1} von ${NS}</b></span><span class="small" id="pc" style="margin-left:auto"></span></div><nav aria-label="Etappen"><ol class="dots">${S.map((x,i)=>`<li class="${i<NS-1?'hl':''}${i<step?' done':''}"><button class="dot ${i<step?'done':i===step?'cur':''}" data-go="${i}" aria-label="Etappe ${i+1}: ${x}"${i===step?' aria-current="step"':''}><span></span></button></li>`).join('')}</ol></nav></div></div>
+<section class="band"><div class="wrap"><h2>${S[step]}</h2><p class="small intro">${SI[step]}</p>${body}
+<div class="nav"><button class="btn ghost" id="back">Zurück</button><button class="btn" id="next">${step===RS?'Auswertung anzeigen':'Weiter'}</button></div></div></section>`;
+prog();if(step===2)resBox();
+app.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{A.pf=b.dataset.pf;A.res=[];save();app.querySelectorAll('[data-pf]').forEach(x=>x.classList.toggle('on',x===b));resBox();prog()});
+app.querySelectorAll('textarea[data-t]').forEach(t=>t.oninput=()=>{A[t.dataset.t]=t.value;save()});
+app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{A[b.dataset.c]=+b.dataset.v;save();if(b.dataset.c==='ki'){document.getElementById('kids').hidden=A.ki!==1}b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));prog()});
+app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k='l'+b.dataset.l,v=+b.dataset.v;A[k]=v;save();const box=b.closest('.q');box.querySelectorAll('.lk button').forEach(x=>x.classList.toggle('on',+x.dataset.v===v));const sk=box.querySelector('.skip');sk.classList.toggle('on',v===-1);sk.textContent=v===-1?'übersprungen':'überspringen';prog()});
+app.querySelectorAll('textarea[data-r]').forEach(t=>t.oninput=()=>{A['r'+t.dataset.r]=t.value;save()});
+['lang','code','tal'].forEach(k=>app.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{const v=b.dataset[k];A[k]=A[k]||[];A[k]=A[k].includes(v)?A[k].filter(x=>x!==v):[...A[k],v];save();b.classList.toggle('on')}));
+app.querySelectorAll('[data-ew]').forEach(b=>b.onclick=()=>{A.ewz=(A.ewz||0)^+b.dataset.ew;save();b.classList.toggle('on')});
+app.querySelectorAll('[data-ens]').forEach(b=>b.onclick=()=>{const k=b.dataset.ens;A.ens=A.ens||[];A.ens=A.ens.includes(k)?A.ens.filter(x=>x!==k):[...A.ens,k];save();b.classList.toggle('on')});
+app.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>{const k=b.dataset.nx;A.nx=A.nx||[];A.nx=A.nx.includes(k)?A.nx.filter(x=>x!==k):[...A.nx,k];save();b.classList.toggle('on')});
+document.getElementById('back').onclick=()=>{step--;moved=true;save();render()};
+document.getElementById('next').onclick=()=>{step++;moved=true;save();render()};
+app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;moved=true;save();render()});
+}
+function resBox(){const el=document.getElementById('rb');const f=pfOf();if(!el)return;
+if(!f||!f[2].length){el.innerHTML='';return}
+el.innerHTML=`<div class="q"><p>${f[0]==='keine'?'Was davon kannst du gut – zum Beispiel aus Alltag, Familie, Schule oder Hobby? Wähle alles, was passt.':'Was davon hast du in diesem Bereich gelernt oder gut gekonnt? Wähle alles, was passt.'}</p><div class="opts">${f[2].map((r,i)=>`<button class="opt ${(A.res||[]).includes(i)?'on':''}" data-rs="${i}">${esc(r[0])}</button>`).join('')}</div></div>`;
+el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rs;A.res=A.res||[];A.res=A.res.includes(i)?A.res.filter(x=>x!==i):[...A.res,i];save();b.classList.toggle('on')})}
+function prog(){const a=answered(),t=total();const pc=document.getElementById('pc');if(pc){pc.textContent=a+'/'+t;pc.setAttribute('aria-label',a+' von '+t+' Fragen beantwortet')}const n=document.getElementById('mcn');if(n)n.style.transform=`rotate(${a*15-40}deg)`;syncPressed()}
+
+function profile(){const s={},w={};D.forEach(d=>{s[d]=0;w[d]=0});
+Q.forEach((q,i)=>{const v=A['l'+i];if(v==null||v<0)return;const x=(v-2)/2;q.w.forEach(([d,k])=>{s[d]+=x*k;w[d]+=Math.abs(k)})});
+
+resOf().forEach(([,d])=>{s[d]+=.5;w[d]+=.5});
+const u={};D.forEach(d=>u[d]=w[d]?Math.max(0,Math.min(4,2+2*s[d]/w[d])):2);return u}
+
+const STL=['','unter 20 Stunden','20 bis 29 Stunden','30 bis 35 Stunden','Vollzeit'];
+function eff(){const E={st:A.st,zt:A.zt,fr:A.fr,abd:A.abd,na:A.na,we:A.we,rs:A.rs},n=[];let mx=4;
+if(A.ki===1){const solo=A.ae!==0,young=A.ka!=null&&A.ka<=2,small=A.ka!=null&&A.ka<=3;
+if(solo&&A.bt!=null&&A.bt<20){E.abd=0;const m=A.bt<=13?1:A.bt<=15?2:4;mx=Math.min(mx,m);n.push(`Die Betreuung reicht bis etwa ${A.bt} Uhr. Arbeit am Abend fällt damit weg${m<4?`, und mit Arbeitsweg sind realistisch etwa ${m===1?'15 bis 20':'20 bis 29'} Stunden pro Woche drin`:''}.`)}
+if(solo&&small){E.we=Math.max(E.we??0,young?2:1);E.na=0;E.rs=0;n.push('Allein mit einem Kind unter 14 sind Wochenend-, Schicht- und Reisejobs schwer zu organisieren. Solche Berufe wurden deshalb stärker abgewertet. Wenn du verlässliche Unterstützung hast, kannst du das im Gespräch anders einschätzen.')}
+if(solo&&young&&(E.fr??2)>1){E.fr=1;n.push('Ein Arbeitsbeginn vor 7:30 Uhr klappt meist nur, wenn die Betreuung früh öffnet – Berufe mit regelmäßigem Frühdienst wurden abgewertet.')}
+if(A.ka===0){mx=Math.min(mx,3);n.push('Mit einem Kind unter 3 Jahren ist ein Einstieg in Teilzeit oft realistischer – aufstocken kannst du später.')}
+if(A.kk===2)n.push('Wenn die Betreuung häufig ausfällt, brauchst du Spielraum. Berufe mit festen Präsenzzeiten wurden abgewertet, flexible aufgewertet.')}
+if(A.pg===2){mx=Math.min(mx,3);n.push('Neben regelmäßiger Pflege von Angehörigen ist eine volle Stelle sehr viel. Teilzeit und flexible Zeiten wurden bevorzugt. Unter bestimmten Bedingungen gibt es Freistellungen (Pflegezeit, Familienpflegezeit) – die Pflegeberatung der Pflegekasse hilft weiter.')}
+if(A.bl!=null){const m=A.bl+1;if(m<mx)mx=m;if(A.bl<3)n.push(`Du schaffst im Moment etwa ${['unter 4','4 bis 6','6 bis 8'][A.bl]} Stunden am Tag stabil. Das passt zu ${STL[m]} pro Woche. Viele steigen mit weniger Stunden ein und steigern sich – das ist ein guter, realistischer Weg.`)}
+if(A.te===2)n.push('Feste wöchentliche Termine (z. B. Therapie) lassen sich am besten mit Gleitzeit oder Teilzeit vereinbaren. Du kannst das bei Arbeitgebern offen ansprechen, ohne eine Diagnose zu nennen.');
+if(A.st!=null&&A.st>mx)n.push(`Du wünschst dir ${STL[A.st]}. Nach deinen Angaben erscheinen im Moment eher ${STL[mx]} realistisch – die Vorschläge berücksichtigen das.`);
+E.st=A.st==null?(mx<4?mx:null):Math.min(A.st,mx);
+const flex=(A.kk===2?2:A.kk===1&&A.ki===1?1:0)+(A.pg===2?2:A.pg===1?1:0)+(A.te===2?1:0);
+return{E,n,flex}}
+function match(j,u){const {E,flex}=eff();let pz=0;let num=0,den=0;const why=[],warn=[];
+D.forEach((d,i)=>{const v=j.v[i],x=u[d];let k=.6+.4*Math.abs(x-2)/2,df;
+if(TOL.has(d)){df=Math.max(0,v-x)*1.2;k=1;if(v-x>=1.5)warn.push(`fordert ${L[d]} – prüfe, ob das für dich gut machbar ist`)}
+else if(NEED.has(d)){df=Math.max(0,x-v)+Math.max(0,v-x)*.3;if(x>=3&&v>=3)why.push([x+v,W[d]]);if(x-v>=2)warn.push(`bietet wenig „${L[d]}“, die dir wichtig ist`)}
+else{df=v>x?v-x:(x-v)*.6;if(x>=2.7&&v>=3)why.push([x+v,W[d]]);if(v>=3&&x<=1.4)warn.push(`verlangt viel „${L[d]}“ – das liegt dir laut Test weniger`)}
+num+=k*df;den+=k*4});
+let p=100*(1-1.6*num/den);
+const pen=(n,t)=>{p-=n;pz+=n;if(t)warn.unshift(t)};
+if(EA()){if(A.eh!=null&&j.h>A.eh)pen((j.h-A.eh)*12,'braucht meist mehr Zeit pro Woche, als du einplanen möchtest');if(A.ewz&&!(j.wh&A.ewz))pen(20,'die Einsätze liegen meist zu anderen Zeiten, als du Zeit hast');if(A.erg===1&&j.rg===2)pen(6,'eher projektweise als regelmäßig');else if(A.erg===2&&j.rg===1)pen(10,'braucht eine regelmäßige, verlässliche Zusage');if(A.ort===1&&j.on===2)pen(15,'läuft vor allem online');else if(A.ort===2&&j.on===0)pen(12,'findet vor Ort statt');if(A.fs===0&&j.fs===2)pen(30,'ohne Führerschein nicht möglich');if(A.ens&&A.ens.length&&A.ens.includes(j.gk))pen(40,'gehört zu einem Bereich, den du ausgeschlossen hast');if(A.geld>=1){if(!j.p)pen(10,'meist ohne Aufwandsentschädigung');else if(j.p==='ul')p+=4}p+=sprCode(j,pen,why)+talent(j,why);const mi=[...new Set(resOf().filter(([,d])=>j.v[D.indexOf(d)]>=3).map(r=>r[0]))];p+=Math.min(6,mi.length*2);why.sort((a,b)=>b[0]-a[0]);return{j,p:Math.round(Math.max(3,Math.min(97,p))),why:why.slice(0,4).map(x=>x[1]),warn:[...new Set(warn)].slice(0,4),mit:mi.slice(0,3),pz}}
+if(E.we===2&&j.we===2)pen(25,'Wochenendarbeit ist häufig');else if(E.we===2&&j.we===1)pen(8,'Samstage oder einzelne Wochenenden sind möglich');else if(E.we===1&&j.we===2)pen(8,'Wochenendarbeit ist häufig');
+if(E.abd===0&&j.ab===2)pen(22,'Arbeit am Abend gehört oft dazu');else if(E.abd===0&&j.ab===1)pen(6,'gelegentlich Abendtermine');else if(E.abd===1&&j.ab===2)pen(8,'Arbeit am Abend gehört oft dazu');
+if(E.na===0&&j.na===2)pen(25,'Schicht- oder Nachtarbeit ist üblich');else if(E.na===0&&j.na===1)pen(6,'teilweise Schichtdienst');
+if(E.fr===0&&j.fr===2)pen(15,'früher Arbeitsbeginn ist üblich');else if(E.fr===0&&j.fr===1)pen(5,'manchmal früher Arbeitsbeginn');else if(E.fr===1&&j.fr===2)pen(6,'früher Arbeitsbeginn ist üblich');
+if(E.zt===2&&(j.ab===2||j.na>=1||j.we===2))pen(6,'die Arbeitszeiten wechseln häufig');
+if(E.st!=null&&E.st<=2){if(j.tz===2)pen(15,'Teilzeitstellen gibt es hier selten');else if(j.tz===1)pen(E.st===1?10:6,'Teilzeitstellen eher selten')}
+if(flex>=2&&j.fl===0)pen(Math.min(12,flex*3),'feste Präsenzzeiten – wenig Spielraum bei Ausfällen oder Terminen');else if(flex>=1&&j.fl===2)p+=3;
+if(A.pd===0&&j.fs===2)pen(5,'im Außendienst sind Fahrten oft länger als 30 Minuten');
+if(A.fs===0&&j.fs===2)pen(30,'ohne Führerschein kaum möglich');else if(A.fs===1&&j.fs===2)pen(3,'Führerschein nötig – Förderung mit dem Kostenträger klären');else if(A.fs!==2&&j.fs===1)pen(1,null);
+if(E.rs===0&&j.rs===2)pen(15,'häufige Dienstreisen mit Übernachtung');else if(E.rs===0&&j.rs===1)pen(4,'gelegentlich Dienstreisen');
+if(A.du!=null&&j.du>A.du)pen((j.du-A.du)*12,'der Weg dorthin dauert länger, als du dir vorgestellt hast');
+if(A.ds!=null&&j.ds>A.ds)pen((j.ds-A.ds)*10,'mehr Schreibtischzeit, als du dir wünschst');
+if(A.nx&&A.nx.length&&XG.some(([k,,t])=>A.nx.includes(k)&&t(j)))pen(40,'gehört zu einem Bereich, den du ausgeschlossen hast');
+if(A.ge===2&&j.ge===1)pen(10,'Gehalt eher im unteren Bereich');else if(A.ge===1&&j.ge===1)pen(4,'Gehalt eher im unteren Bereich');
+if(inPf(j)){if(A.wb===0)pen(30,'gehört zu deinem bisherigen Bereich, in dem du nicht mehr arbeiten möchtest oder darfst');else if(A.wb===2)p+=10;else if(A.wb===1)p+=3}
+if(A.sa!=null&&j.sa>A.sa){const beruf=A.ab>=2||(A.ab===1&&(j.sa<=2||A.jb>=1));if(beruf)pen(4,`verlangt meist ${SAL[j.sa]} – mit deiner Berufsausbildung ist der Zugang oft trotzdem möglich, bitte prüfen`);else pen(18,`setzt meist ${SAL[j.sa]} voraus – den kannst du nachholen, z. B. an einer Abendschule oder einem Berufskolleg`)}
+p+=sprCode(j,pen,why)+talent(j,why);
+const mit=[...new Set(resOf().filter(([,d])=>j.v[D.indexOf(d)]>=3).map(r=>r[0]))];p+=Math.min(6,mit.length*2);
+why.sort((a,b)=>b[0]-a[0]);
+return{j,p:Math.round(Math.max(3,Math.min(97,p))),why:why.slice(0,4).map(x=>x[1]),warn:[...new Set(warn)].slice(0,4),mit:mit.slice(0,3),pz}}
+
+function realSec(m){const {n}=eff();const hard=m.filter(r=>r.pz>=20).length;if(!n.length&&!hard)return'';
+return `<div class="card" style="margin:0 0 36px"><h2>Dein Realitätscheck</h2><p>${hard?`<b>${hard} von ${m.length} Berufen</b> passen kaum zu deinem Lebensrahmen und wurden nach hinten sortiert.`:'Dein Rahmen lässt viele Berufe offen.'}</p>${n.length?`<ul>${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}
+function resSec(){const f=pfOf();if(!f)return'';const r=resOf();
+const t=A.wb===0?'Auch wenn du in deinen alten Bereich nicht zurückkannst oder willst: Was du dort gelernt hast, bleibt eine Stärke. Berufe aus dem alten Bereich wurden nach hinten sortiert – deine Fähigkeiten fließen aber in die Auswertung ein.':A.wb===1?'Du möchtest an deine Erfahrung anknüpfen, nur in anderer Form. Genau dafür sind diese Fähigkeiten wertvoll.':'Deine Erfahrung ist ein guter Startpunkt – sie fließt in die Auswertung ein.';
+return `<h2 style="margin-top:36px">Was du aus deinem bisherigen Weg mitnimmst</h2><p>${t}</p>${r.length?`<div class="mini">${r.map(x=>`<div><b>${esc(x[0])}</b>hilft bei: ${esc(L[x[1]])}</div>`).join('')}</div>`:'<p class="small" style="font-size:1rem">In Teil 3 kannst du noch auswählen, was du in deinem Bereich gelernt hast – dann zeigt der Test, wo es dir weiterhilft.</p>'}
+${A.ex&&A.ex.trim()?`<p><b>Außerdem bringst du mit:</b> ${esc(A.ex.trim())}</p>`:''}<p class="small" style="font-size:1rem">Unter „Das bringst du schon mit“ bei den Treffern siehst du, wo dir diese Erfahrung konkret hilft.</p>`}
+function fsSec(top){if(A.fs===2||!top.some(r=>r.j.fs===2))return'';
+return `<div class="card" style="margin-top:36px"><h2>Führerschein: So kommst du an eine Förderung</h2><p>Für einige deiner Treffer brauchst du einen Führerschein. Er gilt normalerweise als Privatsache, unter bestimmten Bedingungen gibt es aber Zuschüsse. Einen Rechtsanspruch gibt es nicht – entschieden wird im Einzelfall.</p><ol>
+<li><b>Bedarf belegen:</b> Sammle Stellenanzeigen aus deinem Zielberuf, in denen ein Führerschein verlangt wird. Am stärksten ist ein konkretes Jobangebot, für das du ihn zwingend brauchst.</li>
+<li><b>Reha-Kostenträger fragen:</b> Bist du in einer beruflichen Reha (z. B. im BTZ), sprich zuerst mit deiner Reha-Beratung beim Kostenträger – oft Rentenversicherung oder Arbeitsagentur. Zu den Leistungen zur Teilhabe am Arbeitsleben gehört die Kraftfahrzeughilfe, die auch Zuschüsse für den Führerschein umfasst. Sie ist vor allem gedacht, wenn du wegen deiner gesundheitlichen Einschränkung auf ein Auto angewiesen bist.</li>
+<li><b>Vermittlungsbudget:</b> Arbeitsagentur oder Jobcenter können den Pkw-Führerschein aus dem Vermittlungsbudget fördern, wenn er für eine konkrete Arbeitsaufnahme nötig ist. Die Stelle muss mindestens 15 Stunden pro Woche umfassen.</li>
+<li><b>Erst beantragen, dann anmelden:</b> Stell den Antrag, bevor du dich in der Fahrschule anmeldest, und bring einen Kostenvoranschlag der Fahrschule mit.</li>
+<li><b>Weitere Wege:</b> Manche Weiterbildungen enthalten den Führerschein, und manche Arbeitgeber beteiligen sich an den Kosten. Fragen lohnt sich.</li></ol>
+<p class="small">Stand: Dezember 2026. Regeln und Praxis können je nach Kostenträger und Region abweichen – deine Beraterin oder dein Berater weiß, was für dich gilt.</p></div>`}
+function allSec(n){return `<div class="noprint"><h2 style="margin-top:36px">Alle ${n} ${EA()?'Ehrenämter':'Berufe'} durchsuchen</h2><p class="small" style="font-size:1rem">Sortiert nach Übereinstimmung mit deinen Antworten${EA()?'':': anerkannte Ausbildungs- und Umschulungsberufe, schulische Ausbildungen, Fachpraktiker-Berufe sowie Weiterbildungs- und Quereinstiegswege'}. Gib einen Beruf oder Bereich ein, z. B. „Pflege“, „Kauf“ oder „Holz“. Ein Klick zeigt Details. Wenn du weiter stöbern möchtest: Im <a href="https://berufenet.arbeitsagentur.de" target="_blank" rel="noopener">BERUFENET der Arbeitsagentur</a> findest du jeden Beruf mit Steckbrief, Gehalt und Ausbildungswegen.</p><input type="search" id="sq" placeholder="Beruf oder Bereich suchen" aria-label="Berufe durchsuchen"><p class="small" id="sc"></p><div class="al" id="sl"></div><button class="btn ghost" id="sm" style="margin-top:14px">Mehr anzeigen</button></div>`}
+function gedSec(){const a=R.map((q,i)=>A['r'+i]&&A['r'+i].trim()?`<p><b>${esc(q)}</b><br>${esc(A['r'+i].trim())}</p>`:'').join('');return a?`<div class="printonly"><h2 style="margin-top:24px">Deine Gedanken</h2>${a}</div>`:''}
+function allInit(m){let lim=20;const q=document.getElementById('sq'),sl=document.getElementById('sl'),sm=document.getElementById('sm'),sc=document.getElementById('sc');
+const draw=()=>{const s=q.value.trim().toLowerCase();const f=s?m.filter(r=>(r.j.n+' '+r.j.g).toLowerCase().includes(s)):m;
+sc.textContent=s?`${f.length} Treffer`:'';
+sl.innerHTML=f.slice(0,lim).map(r=>`<details><summary><span>${esc(r.j.n)}</span><span class="pct" style="font-size:1.0625rem">${r.p} %</span></summary><p class="small" style="margin:6px 0">${esc(r.j.g)}</p>${r.why.length?`<div class="lbl">Warum es passen könnte</div><ul class="good">${r.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}${r.warn.length?`<div class="lbl">Worauf du achten solltest</div><ul class="bad">${r.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}<div class="lbl">${EA()?'So steigst du ein':'Möglicher Weg'}</div><p style="margin:4px 0 0">${esc(r.j.w)}</p></details>`).join('')||'<p>Kein Beruf gefunden.</p>';
+sm.hidden=f.length<=lim};
+q.oninput=()=>{lim=20;draw()};sm.onclick=()=>{lim+=30;draw()};draw()}
+function result(){
+const u=profile(),m=(EA()?EJ:J).map(j=>match(j,u)).sort((a,b)=>b.p-a.p);
+const top=m.slice(0,6),more=m.slice(6,14),low=m.slice(-4).reverse();
+const card=(r,i)=>`<div class="card ${i===0?'best':''}"><h3><span>${esc(r.j.n)}</span><span class="pct">${r.p} %</span></h3><div class="mbar"><i style="width:${r.p}%"></i></div>
+${r.why.length?`<div class="lbl">Warum es passen könnte</div><ul class="good">${r.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+${r.mit.length?`<div class="lbl">Das bringst du schon mit</div><ul class="good">${r.mit.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+${r.warn.length?`<div class="lbl">Worauf du achten solltest</div><ul class="bad">${r.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+${r.j.p?`<div class="lbl">Aufwandsentschädigung</div><p style="margin:4px 0 0">${r.j.p==='ul'?'Oft möglich – steuerfrei bis 3.300 € im Jahr, also 275 € im Monat (Übungsleiterpauschale); mehr ist erlaubt, wird dann aber versteuert':'Oft möglich – steuerfrei bis 960 € im Jahr, also 80 € im Monat (Ehrenamtspauschale); mehr ist erlaubt, wird dann aber versteuert'}</p>`:''}<div class="lbl">${EA()?'So steigst du ein':'Möglicher Weg'}</div><p style="margin:4px 0 0">${esc(r.j.w)}</p></div>`;
+const pd=D.slice().sort((a,b)=>u[b]-u[a]);
+app.innerHTML=`<section class="band hero"><div class="in"><div><h1>${EA()?'Dein Engagement':'Deine Richtung'}</h1><p class="printonly">Berufskompass – Ergebnis vom ${new Date().toLocaleDateString('de-DE')}</p><p>${EA()?'Diese Ehrenämter und Nebentätigkeiten':'Diese Berufe'} passen nach deinen Antworten am besten zu deinen Stärken, deinen Bedürfnissen und deinem Rahmen. Der Prozentwert zeigt die Übereinstimmung – nicht, wie gut du in dem Beruf wärst.</p>
+<div class="row"><button class="btn" id="cp">Ergebnis kopieren</button><button class="btn ghost" id="pdf">Drucken / als PDF speichern</button><button class="btn ghost" id="ed">Antworten ändern</button></div><textarea id="copyBox" aria-label="Ergebnis als Text"></textarea></div>${compass(0)}</div></section>
+<section class="band"><div class="wrap">${EA()?'':realSec(m)}<h2>Deine besten Treffer</h2>${top.map(card).join('')}
+${resSec()}${EA()?'':fsSec(top)}
+<h2 style="margin-top:36px">Auch einen Blick wert</h2><div class="mini">${more.map(r=>`<div><b>${esc(r.j.n)} · ${r.p} %</b>${esc(r.why[0]||r.j.w)}</div>`).join('')}</div>
+<h2 style="margin-top:36px">Passt laut Test eher nicht</h2><div class="mini">${low.map(r=>`<div><b>${esc(r.j.n)}</b>${esc(r.warn[0]||'wenig Übereinstimmung mit deinem Profil')}</div>`).join('')}</div>
+${allSec(m.length)}<h2 style="margin-top:36px">Dein Profil</h2><p class="small" style="font-size:1rem">So stark ist jeder Bereich bei dir ausgeprägt. Die letzten drei Zeilen zeigen, wie viel Belastung du dir zutraust.</p>
+<div class="prof">${pd.filter(d=>!TOL.has(d)).concat(['druck','koer','emo']).map(d=>`<div class="pr"><span>${L[d]}</span><div class="b"><i style="width:${u[d]*25}%"></i></div></div>`).join('')}</div>
+${EA()?(A.geld===2?MEHR:'')+PAUSCH:''}<h2 style="margin-top:36px">Wie es weitergeht</h2>${EA()?EAWEITER:''}<ul class="notes" ${EA()?'style="display:none"':''}>
+<li>Sprich deine zwei, drei Favoriten mit deiner Berufstrainerin, deinem Reha-Berater oder der Arbeitsagentur durch. Die offenen Antworten aus dem letzten Teil sind dafür besonders wertvoll.</li>
+<li>Hol dir eine zweite Meinung: Der kostenlose Test „New Plan“ der Arbeitsagentur und die Berufsbeschreibungen im <a href="https://berufenet.arbeitsagentur.de" target="_blank" rel="noopener">BERUFENET</a> (Quelle: BERUFENET der Bundesagentur für Arbeit, www.berufenet.arbeitsagentur.de – Stand 12/26) zeigen Inhalte, Gehälter und Wege genauer.</li>
+<li>Teste deine Favoriten in der Praxis – ein Praktikum, eine Hospitation oder ein Gespräch mit jemandem aus dem Beruf sagt oft mehr als jeder Test.</li>
+<li>Fördermöglichkeiten (z. B. Umschulung oder Führerschein) hängen vom Kostenträger und vom Einzelfall ab – frag gezielt nach.</li></ul>
+${gedSec()}<p class="disc">Dieser Test ist eine Orientierungshilfe, kein psychologisches oder ärztliches Gutachten. Die Berufsangaben sind vereinfacht und können je nach Arbeitgeber und Region abweichen.</p>
+<div class="nav"><button class="btn ghost" id="bk">Zurück zum letzten Teil</button><button class="btn ghost" id="rs">Neu beginnen</button></div></div></section>`;
+allInit(m);swing(document.getElementById('ndl'),-160,28);
+const txt=()=>{const d=new Date();let t=`Berufskompass – Ergebnis vom ${d.toLocaleDateString('de-DE')}\n\n`;const rn=eff().n;if(rn.length)t+=`REALITÄTSCHECK\n${rn.map(x=>'- '+x).join('\n')}\n\n`;t+=`BESTE TREFFER\n`;
+top.forEach((r,i)=>{t+=`${i+1}. ${r.j.n} (${r.p} %)\n`;if(r.why.length)t+=`   Passt, weil: ${r.why.join('; ')}\n`;if(r.warn.length)t+=`   Achtung: ${r.warn.join('; ')}\n`;t+=`   Weg: ${r.j.w}\n`});
+if(A.pf){const f=pfOf();t+=`\nBISHERIGER WEG\n- Bereich: ${f[1]}${A.lj?' ('+A.lj.trim()+')':''}\n`;const w=B.find(b=>b[0]==='wb')[2].find(x=>x[1]===A.wb);if(w)t+=`- Weiterarbeiten im Bereich: ${w[0]}\n`;const r=resOf();if(r.length)t+=`- Mitgebrachte Stärken: ${r.map(x=>x[0]).join(', ')}\n`;if(A.lang&&A.lang.length)t+=`- Sprachen außer Deutsch: ${A.lang.join(', ')}\n`;if(A.tal&&A.tal.length)t+=`- Talente und Hobbys: ${TAL.filter(x=>A.tal.includes(x[0])).map(x=>x[1]).join(', ')}\n`;if(A.code&&A.code.length)t+=`- Programmieren: ${A.code.join(', ')}\n`;if(A.ex&&A.ex.trim())t+=`- Weitere Erfahrungen: ${A.ex.trim()}\n`}
+if(A.fs!==2&&top.some(r=>r.j.fs===2))t+=`\nHINWEIS: Für einige Treffer ist ein Führerschein nötig – Förderung beim Reha-Kostenträger bzw. über das Vermittlungsbudget erfragen.\n`;
+t+=`\nAUCH INTERESSANT: ${more.map(r=>r.j.n+' ('+r.p+' %)').join(', ')}\n\nSTÄRKSTE BEREICHE: ${pd.filter(d=>!TOL.has(d)).slice(0,5).map(d=>L[d]).join(', ')}\nWENIGER AUSGEPRÄGT: ${pd.filter(d=>!TOL.has(d)).slice(-3).map(d=>L[d]).join(', ')}\n\nMEIN RAHMEN\n`;
+visLS().concat(EA()?EC:C,EA()?[]:B.slice(0,3)).forEach(([id,q,o])=>{const f=o.find(x=>x[1]===A[id]);if(f)t+=`- ${q} ${f[0]}\n`});
+if(A.nx&&A.nx.length)t+=`- Bereiche, die für mich nicht (mehr) infrage kommen: ${XG.filter(x=>A.nx.includes(x[0])).map(x=>x[1]).join(', ')}\n`;const rr=R.map((q,i)=>A['r'+i]&&A['r'+i].trim()?`- ${q}\n  ${A['r'+i].trim()}\n`:'').join('');if(rr)t+=`\nMEINE GEDANKEN\n${rr}`;return t};
+const cp=document.getElementById('cp');cp.onclick=async()=>{const t=txt();try{await navigator.clipboard.writeText(t);cp.textContent='Kopiert ✓'}catch(e){const b=document.getElementById('copyBox');b.style.display='block';b.value=t;b.select();cp.textContent='Text unten markieren & kopieren'}};
+document.getElementById('pdf').onclick=()=>{try{window.print()}catch(e){}};document.getElementById('ed').onclick=()=>{step=0;save();render()};
+document.getElementById('bk').onclick=()=>{step=RS;save();render()};
+const rs=document.getElementById('rs');rs.onclick=()=>{if(rs.dataset.c){A={};step=-1;save();render()}else{rs.dataset.c=1;rs.textContent='Wirklich alle Antworten löschen?'}};
+}
+const LEG={imp:`<h2>Impressum</h2><h3>Angaben gemäß § 5 DDG</h3><p>Elena Klisch<br>The Grrrls Club<br>c/o Autorenglück #64691<br>Albert-Einstein-Straße 47<br>02977 Hoyerswerda</p><h3>Kontakt</h3><p>E-Mail: hallo@thegrrrlsclub.de</p><h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3><p>Elena Klisch, Anschrift wie oben</p><h3>Hinweis zum Angebot</h3><p>Der Berufskompass ist ein kostenloses, nicht kommerzielles Angebot von The Grrrls Club und offen für alle. „The Grrrls Club“ ist eine beim Deutschen Patent- und Markenamt eingetragene Wortmarke. Die Inhalte wurden sorgfältig erstellt, eine Gewähr für Richtigkeit, Vollständigkeit und Aktualität wird jedoch nicht übernommen. Der Test ersetzt keine Berufsberatung, Reha-Beratung, ärztliche oder psychologische Einschätzung.</p><h3>Links zu anderen Webseiten</h3><p>Für Inhalte verlinkter fremder Seiten sind ausschließlich deren Betreiber verantwortlich.</p>`,
+ds:`<h2>Datenschutzerklärung</h2><h3>1. Verantwortliche</h3><p>Elena Klisch, The Grrrls Club, c/o Autorenglück #64691, Albert-Einstein-Straße 47, 02977 Hoyerswerda, E-Mail: hallo@thegrrrlsclub.de</p>
+<h3>2. Deine Antworten im Test</h3><p>Alle Antworten, die du im Berufskompass gibst, werden <b>ausschließlich lokal in deinem Browser</b> gespeichert (Local Storage), damit du Pausen machen kannst. Sie werden <b>nicht an uns oder Dritte übertragen</b>, und wir können sie nicht einsehen. Du kannst sie jederzeit löschen – über „Neu beginnen“ oder indem du die Websitedaten in deinem Browser löschst. Teilen kannst du dein Ergebnis nur selbst, z. B. über „Ergebnis kopieren“.</p>
+<h3>3. Hosting über Cloudflare Pages</h3><p>Diese Seite wird über Cloudflare Pages bereitgestellt, einen Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet Cloudflare technisch notwendige Daten, insbesondere deine IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionierenden Bereitstellung). Dabei kann eine Übermittlung in die USA stattfinden; Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Näheres findest du in der Datenschutzerklärung von Cloudflare: <a href="https://www.cloudflare.com/de-de/privacypolicy/">cloudflare.com</a>.</p>
+<h3>4. Keine Cookies, kein Tracking</h3><p>Diese Seite setzt keine Cookies, nutzt keine Analyse- oder Tracking-Werkzeuge und lädt keine Schriftarten oder Inhalte von fremden Servern.</p>
+<h3>5. Vorlesefunktion und Einstellungen</h3><p>Die Vorlesefunktion nutzt die Sprachausgabe deines Browsers oder Geräts. Wir bevorzugen Stimmen, die direkt auf deinem Gerät laufen. Manche Browser (zum Beispiel Google Chrome mit Online-Stimmen) schicken den vorzulesenden Text dafür an ihren Anbieter. Darauf haben wir keinen Einfluss; nutze die Vorlesefunktion nur, wenn du damit einverstanden bist, oder wähle in deinem Gerät eine Offline-Stimme. Deine Einstellungen für Schriftgröße und helles oder dunkles Design werden nur lokal in deinem Browser gespeichert.</p>
+<h3>6. Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Wende dich dafür an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+<p class="small">Stand: Dezember 2026</p>`};
+let back=-1,moved=false;
+app.addEventListener('click',()=>setTimeout(syncPressed));
+function legal(k){app.innerHTML=`<section class="band"><div class="wrap legal">${LEG[k]}<div class="nav"><button class="btn" id="lb">Zurück</button></div></div></section>`;document.getElementById('lb').onclick=()=>{step=back;render()}}
+function render(){if(window.speechSynthesis&&sayBtn){speechSynthesis.cancel();sayReset()}
+if(step==='imp'||step==='ds')legal(step);else if(step<0)start();else if(step>RS)result();else section();foot();
+app.insertAdjacentHTML('afterbegin',util());bindUtil();addSay();syncPressed();scrollTo(0,0);
+if(moved){const h=app.querySelector('section h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}moved=false}}
+function foot(){const f=document.createElement('footer');f.className='foot';f.innerHTML='Offen für alle · <button data-lg="imp">Impressum</button> · <button data-lg="ds">Datenschutz</button>';app.appendChild(f);f.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{if(step!=='imp'&&step!=='ds')back=step;step=b.dataset.lg;render()})}
+render();
+}
+</script>
+</body>
+</html>
